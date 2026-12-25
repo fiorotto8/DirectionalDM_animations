@@ -1,15 +1,10 @@
 # Trademarks and excluded material
 
-The BSD-3-Clause and CC BY 4.0 grants cover only original repository work.
-They do not grant rights to CYGNO, INFN, LNGS, Instagram, or Meta names,
-logos, trade dress, or other marks.
+The BSD-3-Clause and CC BY 4.0 grants cover only original work in this repository.
+They give no rights to the names, logos or other marks of CYGNO, INFN, LNGS or Instagram.
 
-The official CYGNO logo remains under `assets/` in authorized local working
-copies and is not published with the source. The animation renderer uses it
-only when an authorized copy is present. The Instagram page QR is generated
-from the public page URL and does not redistribute the supplied Instagram
-nametag raster.
+The CYGNO logo is not in the repository. `film/make.py` places it on the end card only
+when an authorised copy exists at `assets/logo/cygno-logo.jpg` or at the path in `CYGNO_LOGO`.
 
-Public distribution of branded renders requires written approval recorded in
-the ignored local clearance configuration. No endorsement by CYGNO, INFN,
-LNGS, Instagram, or Meta is implied.
+Showing a branded film in public needs the approval of the collaboration.
+No endorsement by CYGNO, INFN, LNGS or Instagram is implied.

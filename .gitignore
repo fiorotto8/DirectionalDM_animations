@@ -1,50 +1,16 @@
-# Private collaboration material and local approvals
+# Private collaboration material
 /assets/
 /asset/
 /config/local.yaml
 
-# Generated artifacts: publish only the low-resolution delivery files
-/media/**
-!/media/videos/
-!/media/videos/*/
-!/media/videos/*/480p30/
-!/media/videos/*/480p30/*.mp4
-!/media/videos/*/480p30/*.gif
-!/media/vertical/
-!/media/vertical/*/
-!/media/vertical/*/360x640p30/
-!/media/vertical/*/360x640p30/*.mp4
-!/media/stories/
-!/media/stories/*/
-!/media/stories/*/*/
-!/media/stories/*/*/360x640p30/
-!/media/stories/*/*/360x640p30/*.mp4
-/dist/
+# Working files, and the full-size master
+/film/build/
+/media/*/
+/media/*-1080p.mp4
 
-# Python environments and caches
-/.venv/
-/venv/
-/env/
-.env
-.env.*
-.tox/
-.nox/
-.cache/
-*.egg-info/
-/build/
 __pycache__/
-*.py[cod]
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-*.log
-
-# Editors and operating systems
+.venv/
+.env
 .DS_Store
 Thumbs.db
-.idea/
 .vscode/
-*.swp
-*.swo

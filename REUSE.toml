@@ -1,33 +1,14 @@
 version = 1
-SPDX-PackageName = "cygno-directional-animations"
+SPDX-PackageName = "the-invisible-wind"
 
 [[annotations]]
-path = [
-  "config/**",
-  "cygno_anim/**",
-  "scenes/**",
-  "scripts/**",
-  ".gitattributes",
-  ".gitignore",
-  "requirements.txt",
-]
+path = ["film/*.py", ".gitattributes", ".gitignore"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 CYGNO animation contributors"
 SPDX-License-Identifier = "BSD-3-Clause"
 
 [[annotations]]
-path = ["README.md", "CITATION.cff", "THIRD_PARTY_NOTICES.md", "TRADEMARKS.md"]
-precedence = "aggregate"
-SPDX-FileCopyrightText = "2026 CYGNO animation contributors"
-SPDX-License-Identifier = "CC-BY-4.0"
-
-[[annotations]]
-path = [
-  "media/videos/*/480p30/*.mp4",
-  "media/videos/*/480p30/*.gif",
-  "media/vertical/*/360x640p30/*.mp4",
-  "media/stories/*/*/360x640p30/*.mp4",
-]
+path = ["README.md", "CITATION.cff", "THIRD_PARTY_NOTICES.md", "TRADEMARKS.md", "film/voice/*.ogg", "media/*"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 CYGNO animation contributors"
 SPDX-License-Identifier = "CC-BY-4.0"

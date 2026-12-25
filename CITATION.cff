@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use these animations or their source, please cite this repository."
-title: "CYGNO Directional Dark Matter Animations"
-version: 1.0.0
+message: "If you use this film or its source, please cite this repository."
+title: "The Invisible Wind: a film about dark matter and the CYGNO experiment"
+version: 2.0.0
 authors:
   - name: "CYGNO animation contributors"
 license:
@@ -10,5 +10,5 @@ license:
 keywords:
   - dark matter
   - directional detection
-  - time projection chamber
+  - CYGNO
   - scientific animation
