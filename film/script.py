@@ -1,18 +1,16 @@
 """The Invisible Wind: narration and clock.
 
-Picture, music and effects keep the clock of the first English recordings
-(film/voice/*.ogg). The words are heard in the recordings of film/voice/en and
-film/voice/it, placed by the places.json beside them. So a recording can be
-replaced without rendering anything, as long as it fits before the next line.
+A line is (voice, text, length, pause after it), in seconds. The lengths set the
+clock of the pictures, music and effects. The words are heard in the recordings
+of voice/en and voice/it, placed by the places.json beside them: a recording can
+be replaced without rendering anything, as long as it fits before the next line.
 
-A line is (voice, text, pause after it in seconds). He tells the everyday
-images, she tells the science.
+He tells the everyday images, she tells the science.
 
 FILM_LANG=it makes the Italian version.
 """
 import json
 import os
-import subprocess
 from functools import cache
 from pathlib import Path
 
@@ -24,93 +22,93 @@ TAKES = VOICE / LANGUAGE
 # shot: (silence before the first line, lines)
 SHOTS = {
     "tree": (3.2, [
-        ("he", "No one has ever seen the wind.", 0.9),
-        ("he", "We see the leaves move, and we know it's there.", 1.3),
-        ("she", "Above our heads, there is something just as invisible.", 0.4),
-        ("she", "It fills our whole galaxy, and we know it only by what it moves.", 0.7),
-        ("she", "We call it dark matter.", 5.5),
+        ("he", "No one has ever seen the wind.", 2.423333, 0.9),
+        ("he", "We see the leaves move, and we know it's there.", 2.968708, 1.3),
+        ("she", "Above our heads, there is something just as invisible.", 2.979208, 0.4),
+        ("she", "It fills our whole galaxy, and we know it only by what it moves.", 3.952667, 0.7),
+        ("she", "We call it dark matter.", 1.653, 5.5),
     ]),
     "galaxy": (1.2, [
-        ("she", "Take a galaxy. A hundred billion suns, turning together.", 0.8),
-        ("she", "The outermost stars move so fast that they ought to fly away, like drops from a spinning umbrella.", 2.2),
-        ("she", "But they stay.", 1.6),
-        ("he", "So, what is holding them?", 0.9),
-        ("she", "Something that gives no light, and casts no shadow.", 2.6),
+        ("she", "Take a galaxy. A hundred billion suns, turning together.", 3.527625, 0.8),
+        ("she", "The outermost stars move so fast that they ought to fly away, like drops from a spinning umbrella.", 5.623458, 2.2),
+        ("she", "But they stay.", 1.176, 1.6),
+        ("he", "So, what is holding them?", 1.835792, 0.9),
+        ("she", "Something that gives no light, and casts no shadow.", 2.909292, 2.6),
     ]),
     "scales": (0.8, [
-        ("he", "Take a pair of scales. On one side, put everything we know.", 0.4),
-        ("he", "The stars, the planets, the sea, you and me.", 1.0),
-        ("he", "On the other side, the dark matter.", 2.4),
-        ("she", "It weighs more than five times as much. And we can't see it.", 1.6),
+        ("he", "Take a pair of scales. On one side, put everything we know.", 4.160583, 0.4),
+        ("he", "The stars, the planets, the sea, you and me.", 3.238292, 1.0),
+        ("he", "On the other side, the dark matter.", 2.670583, 2.4),
+        ("she", "It weighs more than five times as much. And we can't see it.", 3.617583, 1.6),
     ]),
     "apple": (0.9, [
-        ("he", "And it isn't only out there. It should be here, too.", 0.8),
-        ("she", "If dark matter is made of particles, as many of us suspect, millions of them could be crossing this apple every second.", 0.8),
-        ("she", "They leave no mark. They pass through walls, through mountains, through us.", 0.6),
-        ("he", "As if the world were made of glass.", 2.8),
+        ("he", "And it isn't only out there. It should be here, too.", 3.279125, 0.8),
+        ("she", "If dark matter is made of particles, as many of us suspect, millions of them could be crossing this apple every second.", 7.04725, 0.8),
+        ("she", "They leave no mark. They pass through walls, through mountains, through us.", 4.057083, 0.6),
+        ("he", "As if the world were made of glass.", 2.915875, 2.8),
     ]),
     "bicycle": (1.0, [
-        ("he", "So how do you catch a wind that blows through everything?", 0.8),
-        ("he", "First, you work out where it comes from.", 1.0),
-        ("he", "Picture a perfectly still day. Not a leaf is moving.", 1.4),
-        ("he", "Now, get on a bicycle.", 2.8),
-        ("he", "There's a wind in your face. But the air hasn't moved.", 0.5),
-        ("he", "You have.", 1.6),
+        ("he", "So how do you catch a wind that blows through everything?", 3.481792, 0.8),
+        ("he", "First, you work out where it comes from.", 2.62275, 1.0),
+        ("he", "Picture a perfectly still day. Not a leaf is moving.", 4.054792, 1.4),
+        ("he", "Now, get on a bicycle.", 1.860875, 2.8),
+        ("he", "There's a wind in your face. But the air hasn't moved.", 4.057792, 0.5),
+        ("he", "You have.", 1.043167, 1.6),
     ]),
     "sun": (0.8, [
-        ("she", "Our Sun is doing the same. It carries us around the galaxy, at more than two hundred kilometres every second.", 0.4),
-        ("he", "Rome to Paris, in five seconds.", 0.9),
-        ("she", "So dark matter should reach us as a headwind, from the direction we are heading.", 1.8),
+        ("she", "Our Sun is doing the same. It carries us around the galaxy, at more than two hundred kilometres every second.", 6.400667, 0.4),
+        ("he", "Rome to Paris, in five seconds.", 2.659625, 0.9),
+        ("she", "So dark matter should reach us as a headwind, from the direction we are heading.", 4.215333, 1.8),
     ]),
     "swan": (0.8, [
-        ("she", "In the sky, that direction has a name. Cygnus, the Swan.", 1.4),
-        ("he", "The Italian word is cigno. And CYGNO is the name of our experiment.", 1.2),
-        ("she", "As the hours pass, the Swan crosses the sky, and the wind turns with it.", 1.2),
-        ("she", "Nothing on Earth does that. Not the rocks, not the air, not our own instruments.", 0.6),
-        ("he", "Only something from beyond the Earth can follow the stars.", 1.6),
+        ("she", "In the sky, that direction has a name. Cygnus, the Swan.", 3.576833, 1.4),
+        ("he", "The Italian word is cigno. And CYGNO is the name of our experiment.", 5.43, 1.2),
+        ("she", "As the hours pass, the Swan crosses the sky, and the wind turns with it.", 4.328792, 1.2),
+        ("she", "Nothing on Earth does that. Not the rocks, not the air, not our own instruments.", 4.451583, 0.6),
+        ("he", "Only something from beyond the Earth can follow the stars.", 4.031792, 1.6),
     ]),
     "mountain": (0.9, [
-        ("he", "But to hear a whisper, you need silence.", 0.8),
-        ("she", "And the sky is noisy. Particles rain down on us, day and night.", 0.7),
-        ("she", "So we went under the Gran Sasso, in central Italy, beneath fourteen hundred metres of rock.", 1.0),
-        ("she", "Down here, that rain is a million times thinner.", 1.8),
+        ("he", "But to hear a whisper, you need silence.", 3.027625, 0.8),
+        ("she", "And the sky is noisy. Particles rain down on us, day and night.", 3.999542, 0.7),
+        ("she", "So we went under the Gran Sasso, in central Italy, beneath fourteen hundred metres of rock.", 5.538208, 1.0),
+        ("she", "Down here, that rain is a million times thinner.", 2.702125, 1.8),
     ]),
     "box": (0.8, [
-        ("she", "This is where our next detector is taking shape. A wall of water. A shell of copper.", 0.6),
-        ("she", "And at the centre, a box that is almost empty.", 1.0),
-        ("he", "Almost. Inside there is gas, about as thin as the air you are breathing.", 1.6),
+        ("she", "This is where our next detector is taking shape. A wall of water. A shell of copper.", 5.052417, 0.6),
+        ("she", "And at the centre, a box that is almost empty.", 2.9245, 1.0),
+        ("he", "Almost. Inside there is gas, about as thin as the air you are breathing.", 4.991125, 1.6),
     ]),
     "billiards": (0.6, [
-        ("he", "Why gas? Imagine a game of billiards, with a cue ball that nobody can see.", 0.8),
-        ("he", "Suddenly, a ball runs away.", 2.2),
-        ("he", "You never saw what hit it. But look at where it goes, and you can tell where the blow came from.", 1.8),
-        ("she", "In our box, the billiard balls are atoms of helium. And in a gas, they have room to run.", 1.0),
+        ("he", "Why gas? Imagine a game of billiards, with a cue ball that nobody can see.", 5.267917, 0.8),
+        ("he", "Suddenly, a ball runs away.", 2.519208, 2.2),
+        ("he", "You never saw what hit it. But look at where it goes, and you can tell where the blow came from.", 6.122375, 1.8),
+        ("she", "In our box, the billiard balls are atoms of helium. And in a gas, they have room to run.", 5.160208, 1.0),
     ]),
     "recoil": (0.8, [
-        ("she", "Once in a very long while, one of them could be struck.", 1.4),
-        ("she", "It leaps forward, tearing electrons from the gas, and leaves a trail.", 0.4),
-        ("he", "Like footprints in fresh snow.", 1.2),
-        ("she", "An electric field draws the trail, intact, to the edge of the box.", 1.4),
+        ("she", "Once in a very long while, one of them could be struck.", 2.851708, 1.4),
+        ("she", "It leaps forward, tearing electrons from the gas, and leaves a trail.", 3.76025, 0.4),
+        ("he", "Like footprints in fresh snow.", 2.634708, 1.2),
+        ("she", "An electric field draws the trail, intact, to the edge of the box.", 3.933917, 1.4),
     ]),
     "avalanche": (0.6, [
-        ("she", "There, in holes as thin as a hair, each electron sets off an avalanche.", 0.9),
-        ("she", "And the avalanche shines.", 2.0),
+        ("she", "There, in holes as thin as a hair, each electron sets off an avalanche.", 4.179042, 0.9),
+        ("she", "And the avalanche shines.", 1.695958, 2.0),
     ]),
     "photo": (0.6, [
-        ("he", "In the dark, a camera is waiting.", 1.6),
-        ("she", "And here it is. The portrait of an atom in flight.", 0.6),
-        ("she", "The whole journey, no longer than a grain of sand.", 2.4),
+        ("he", "In the dark, a camera is waiting.", 2.738542, 1.6),
+        ("she", "And here it is. The portrait of an atom in flight.", 3.026792, 0.6),
+        ("she", "The whole journey, no longer than a grain of sand.", 2.699042, 2.4),
     ]),
     "leaves": (0.8, [
-        ("he", "One picture proves nothing. A single leaf can move for a thousand reasons.", 1.4),
-        ("he", "But when a hundred leaves all lean the same way,", 1.2),
-        ("he", "that is the wind.", 3.0),
-        ("she", "It hasn't happened yet. Not to us, not to anyone.", 0.6),
-        ("she", "The day it does, we will know, at last, what holds the galaxies together.", 2.2),
+        ("he", "One picture proves nothing. A single leaf can move for a thousand reasons.", 5.557333, 1.4),
+        ("he", "But when a hundred leaves all lean the same way,", 3.294792, 1.2),
+        ("he", "that is the wind.", 1.831667, 3.0),
+        ("she", "It hasn't happened yet. Not to us, not to anyone.", 3.044375, 0.6),
+        ("she", "The day it does, we will know, at last, what holds the galaxies together.", 5.093583, 2.2),
     ]),
     "dawn": (1.0, [
-        ("he", "No one has ever seen the wind.", 1.3),
-        ("she", "But under a mountain, in Italy, someone is watching the leaves.", 11.0),
+        ("he", "No one has ever seen the wind.", 2.483833, 1.3),
+        ("she", "But under a mountain, in Italy, someone is watching the leaves.", 3.6475, 11.0),
     ]),
 }
 
@@ -190,24 +188,13 @@ EVENTS = {
 }
 
 
-def take(shot: str, i: int) -> Path:
-    return VOICE / f"{shot}_{i + 1}.ogg"
-
-
-@cache
-def seconds(path: Path) -> float:
-    out = subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
-                                   "format=duration", "-of", "csv=p=0", str(path)])
-    return float(out)
-
-
 @cache
 def clock(shot: str) -> tuple[list[tuple[float, float]], float]:
     """(start, end) of each line inside the shot, and the shot length."""
     t, lines = SHOTS[shot]
     cues = []
-    for i, (_, _, pause) in enumerate(lines):
-        end = t + seconds(take(shot, i))
+    for _, _, length, pause in lines:
+        end = t + length
         cues.append((t, end))
         t = end + pause
     return cues, round(t * FPS) / FPS
@@ -222,7 +209,7 @@ def places() -> dict[str, dict[str, float]]:
 
 def spoken(shot: str) -> list[tuple[dict[str, float], str, Path]]:
     """(place, text, recording) of each line as it is heard."""
-    words = ITALIAN[shot] if LANGUAGE == "it" else [text for _, text, _ in SHOTS[shot][1]]
+    words = ITALIAN[shot] if LANGUAGE == "it" else [text for _, text, _, _ in SHOTS[shot][1]]
     out = [(places()[f"{shot}_{i}"], text, TAKES / f"{shot}_{i}.flac") for i, text in enumerate(words, 1)]
     ends = [0, *(place["end"] for place, _, _ in out)]
     assert all(end < place["start"] for end, (place, _, _) in zip(ends, out)) and ends[-1] < clock(shot)[1], f"lines overlap in {shot}"
