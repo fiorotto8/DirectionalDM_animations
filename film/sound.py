@@ -1,6 +1,6 @@
 """Music, sound effects and voices, all synthesised or mixed with numpy.
 
-python sound.py  ->  build/mix.wav
+python sound.py  ->  build/mix-the-invisible-wind.wav (see make.py for the other names)
 """
 import subprocess
 
@@ -336,12 +336,12 @@ def read(path):
 
 
 def write_voices():
-    for shot, (_, lines) in script.SHOTS.items():
-        for i, (who, _, _) in enumerate(lines):
-            x = band(read(script.take(shot, i)), 85, 14000)
+    for shot in script.SHOTS:
+        for start, _, _, path in script.spoken(shot):
+            x = band(read(path), 85, 14000)
             loud = np.sqrt(np.mean(x[np.abs(x) > 0.02 * np.abs(x).max()] ** 2))
             x = np.tanh(x / loud * 0.115 * 1.25) / 1.25                    # same loudness for both, peaks held softly
-            add(voice, START[shot] + script.clock(shot)[0][i][0], x)
+            add(voice, START[shot] + start, x)
 
 
 def reverb(x, d=3.2, damp=3200):
@@ -383,11 +383,11 @@ def save(path, x, target=-16.0):
 
 
 if __name__ == "__main__":
-    from make import BUILD
+    from make import BUILD, MIX
     out, under, talk = mix()
     assert np.isfinite(out).all()
     BUILD.mkdir(parents=True, exist_ok=True)
-    save(BUILD / "mix.wav", out)
+    save(MIX, out)
     on = talk > 0.9
     db = lambda x: 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)  # noqa: E731
     gap = db(voice[on]) - db(under[on])

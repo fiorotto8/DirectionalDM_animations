@@ -40,14 +40,15 @@ delete `film/build/frames/<shot>` to draw a shot again.
 | File | What it holds |
 |---|---|
 | [script.py](film/script.py) | the words, and the clock that everything else follows |
-| [voice/](film/voice) | one recording per line |
+| [voice/](film/voice) | one recording per line: the first ones set the clock, those in `new/` are heard |
 | [nature.py](film/nature.py), [space.py](film/space.py), [props.py](film/props.py), [detector.py](film/detector.py) | one function per shot |
 | [kit.py](film/kit.py) | the few Blender helpers they share |
 | [sound.py](film/sound.py) | music, effects and mix |
 | [make.py](film/make.py) | render, titles, subtitles, final files |
 
-To change a sentence, edit it in `script.py` and replace its recording in `voice/`:
-picture, sound and subtitles re-time themselves.
+To change a sentence, edit it in `script.py` and replace its recording in `voice/new/`:
+sound and subtitles follow, and nothing is rendered again as long as the line fits before the next one.
+`FILM_LANG=it python make.py` makes the Italian version, *Il vento invisibile*, from the same pictures.
 
 ## What is true, and what is drawn
 

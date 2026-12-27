@@ -1,18 +1,26 @@
 """The Invisible Wind: narration and clock.
 
-Every shot reads its cue times from here, so replacing a take in film/voice/
-(same file name) re-times the picture, the subtitles and the music.
+Picture, music and effects keep the clock of the first English recordings
+(film/voice/*.ogg). The words are heard in the new voices, film/voice/new/en
+and film/voice/new/it: a line starts on its cue, so a take can be replaced
+without rendering anything, as long as it fits before the next line.
 
 A line is (voice, text, pause after it in seconds). He tells the everyday
 images, she tells the science.
+
+FILM_LANG=it makes the Italian version, FILM_VOICES=old the one with the first
+voices (film/voice/*.ogg and film/voice/it).
 """
+import os
 import subprocess
 from functools import cache
 from pathlib import Path
 
 FPS = 24
 VOICE = Path(__file__).parent / "voice"
-VOICES = {"he": "bm_george", "she": "bf_emma"}
+LANGUAGE = os.environ.get("FILM_LANG", "en")
+OLD = os.environ.get("FILM_VOICES", "new") == "old"
+TAKES = VOICE / {"en": ".", "it": "it"}[LANGUAGE] if OLD else VOICE / "new" / LANGUAGE
 
 # shot: (silence before the first line, lines)
 SHOTS = {
@@ -99,13 +107,80 @@ SHOTS = {
         ("he", "But when a hundred leaves all lean the same way,", 1.2),
         ("he", "that is the wind.", 3.0),
         ("she", "It hasn't happened yet. Not to us, not to anyone.", 0.6),
-        ("she", "Dark matter may turn out to be something else entirely. That's why we call it research.", 2.2),
+        ("she", "The day it does, we will know, at last, what holds the galaxies together.", 2.2),
     ]),
     "dawn": (1.0, [
         ("he", "No one has ever seen the wind.", 1.3),
         ("she", "But under a mountain, in Italy, someone is watching the leaves.", 11.0),
     ]),
 }
+
+ITALIAN = {
+    "tree": ["Nessuno ha mai visto il vento.",
+             "Vediamo muoversi le foglie, e sappiamo che c'è.",
+             "Sopra di noi c'è qualcosa di altrettanto invisibile.",
+             "Riempie tutta la galassia, e la conosciamo solo da ciò che muove.",
+             "La chiamiamo materia oscura."],
+    "galaxy": ["Prendiamo una galassia. Cento miliardi di soli, che girano insieme.",
+               "Le stelle più esterne corrono così veloci che dovrebbero volare via, come gocce da un ombrello che gira.",
+               "E invece restano.",
+               "Che cosa le trattiene?",
+               "Qualcosa che non fa luce, e non fa ombra."],
+    "scales": ["Prendiamo una bilancia. Su un piatto, tutto ciò che conosciamo.",
+               "Le stelle, i pianeti, il mare, tu, e io.",
+               "Sull'altro piatto, la materia oscura.",
+               "Pesa più di cinque volte tanto. E non riusciamo a vederla."],
+    "apple": ["E non è solo lassù. Dovrebbe essere anche qui.",
+              "Se la materia oscura è fatta di particelle, come molti di noi sospettano, "
+              "milioni potrebbero attraversare questa mela ogni secondo.",
+              "Non lasciano traccia. Attraversano i muri, le montagne, e noi.",
+              "Come se il mondo fosse di vetro."],
+    "bicycle": ["Ma come si cattura un vento che attraversa ogni cosa?",
+                "Per prima cosa, bisogna capire da dove viene.",
+                "Immaginate una giornata senza vento. Non si muove una foglia.",
+                "Ora, salite in bicicletta.",
+                "Sentite il vento in faccia. Ma l'aria non si è mossa.",
+                "Voi, sì."],
+    "sun": ["Il nostro Sole fa lo stesso. Ci porta attraverso la galassia, a più di duecento chilometri al secondo.",
+            "Da Roma a Parigi, in cinque secondi.",
+            "Così la materia oscura dovrebbe venirci incontro come un vento, dalla direzione in cui andiamo."],
+    "swan": ["Nel cielo, quella direzione ha un nome. Cygnus, il Cigno.",
+             "E CYGNO, con la ipsilon, è il nome del nostro esperimento.",
+             "Con il passare delle ore, il Cigno attraversa il cielo, e il vento gira con lui.",
+             "Nulla, sulla Terra, fa così. Non le rocce, non l'aria, non i nostri strumenti.",
+             "Solo ciò che viene da oltre la Terra può seguire le stelle."],
+    "mountain": ["Ma per sentire un sussurro, serve silenzio.",
+                 "E il cielo è rumoroso. Ci piovono addosso particelle, giorno e notte.",
+                 "Così siamo andati sotto il Gran Sasso, in Abruzzo, al riparo di millequattrocento metri di roccia.",
+                 "Quaggiù, quella pioggia è un milione di volte più rada."],
+    "box": ["Qui sta nascendo il nostro prossimo rivelatore. Un muro d'acqua. Un guscio di rame.",
+            "E al centro, una scatola quasi vuota.",
+            "Quasi. Dentro c'è un gas, leggero più o meno come l'aria che respirate."],
+    "billiards": ["Perché un gas? Immaginate un biliardo, con una biglia che nessuno può vedere.",
+                  "All'improvviso, un'altra biglia scappa via.",
+                  "Non avete visto che cosa l'ha colpita. Ma guardate dove va, e capirete da dove è arrivato il colpo.",
+                  "Nella nostra scatola, le biglie sono atomi di elio. E in un gas, hanno spazio per correre."],
+    "recoil": ["Molto, molto di rado, uno di loro potrebbe essere colpito.",
+               "Balza in avanti, strappa elettroni al gas, e lascia una scia.",
+               "Come impronte nella neve fresca.",
+               "Un campo elettrico porta la scia, intatta, fino al bordo della scatola."],
+    "avalanche": ["Lì, in fori sottili come un capello, ogni elettrone scatena una valanga.",
+                  "E la valanga brilla."],
+    "photo": ["Nel buio, una fotocamera aspetta.",
+              "Ed eccolo. Il ritratto di un atomo in volo.",
+              "Tutto il viaggio, non più lungo di un granello di sabbia."],
+    "leaves": ["Una foto sola non prova nulla. Una foglia può muoversi per mille motivi.",
+               "Ma quando cento foglie si piegano tutte dalla stessa parte,",
+               "quello è il vento.",
+               "Non è ancora successo. Né a noi, né a nessun altro.",
+               "Quel giorno sapremo, finalmente, che cosa tiene insieme le galassie."],
+    "dawn": ["Nessuno ha mai visto il vento.",
+             "Ma sotto una montagna, in Italia, qualcuno sta guardando le foglie."],
+}
+# the first voices still say the former last line of "leaves"
+FORMER = {"en": "Dark matter may turn out to be something else entirely. That's why we call it research.",
+          "it": "La materia oscura potrebbe rivelarsi tutt'altra cosa. È per questo che la chiamiamo ricerca."}
+BREATH = 0.35       # shortest silence between two lines
 
 # moments shared by the picture and the sound: (line, "start" or "end" of it, seconds from there)
 EVENTS = {
@@ -141,6 +216,25 @@ def clock(shot: str) -> tuple[list[tuple[float, float]], float]:
         cues.append((t, end))
         t = end + pause
     return cues, round(t * FPS) / FPS
+
+
+def spoken(shot: str) -> list[tuple[float, float, str, Path]]:
+    """(start, end, text, recording) of each line as it is heard: it starts on its cue, or a breath
+    after the line before it. If its last word belongs to something on screen, a longer line starts earlier."""
+    cues, length = clock(shot)
+    words = ITALIAN[shot] if LANGUAGE == "it" else [text for _, text, _ in SHOTS[shot][1]]
+    if OLD and shot == "leaves":
+        words = [*words[:-1], FORMER[LANGUAGE]]
+    out, end = [], -BREATH
+    lands = {line for (s, _), (line, edge, _) in EVENTS.items() if s == shot and edge == "end" and not OLD}
+    for i, ((cue, cue_end), text) in enumerate(zip(cues, words, strict=True)):
+        path = TAKES / take(shot, i).name
+        early = min(0.5, max(0, seconds(path) - (cue_end - cue))) if i + 1 in lands else 0
+        start = max(cue - early, end + BREATH)
+        end = start + seconds(path)
+        assert start - cue < 0.6 and end < length, f"{shot} {i + 1} is too long: {text}"
+        out.append((start, end, text, path))
+    return out
 
 
 def event(shot: str, name: str) -> float:
