@@ -478,7 +478,6 @@ def photo():
     plane("Picture", (3.2, 1.8), material("Picture", screen), (0, 0, D))
     box("Bench", (30, 30, 0.1), (0, 0, D - 0.056), principled("Bench", (0.012, 0.013, 0.016), 0.35))
     # a grain of sand
-    v = sphere_dirs(1, np.random.default_rng(1))
     grain = sphere("Sand", 0.20, material("Quartz", lambda n: n("BsdfPrincipled", Base_Color=n.ramp(
         n("TexNoise", n("TexCoord", out="Object"), Scale=9.0, Detail=5), (0.35, (0.92, 0.60, 0.28)), (0.65, (1.0, 0.86, 0.62))), Roughness=n("MapRange", n("TexNoise", n("TexCoord", out="Object"), Scale=16.0, Detail=6), 0.35, 0.65, 0.30, 0.60),
         IOR=1.54, Subsurface_Weight=1.0, Subsurface_Radius=(0.12, 0.07, 0.035),

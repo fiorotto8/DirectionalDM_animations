@@ -178,7 +178,6 @@ class Tree:
         weight = np.ones(n)
         for i in range(n - 1, 0, -1):
             weight[parent[i]] += weight[i]
-        kids = np.bincount(parent[1:], minlength=n)
         r = 0.0058 * weight ** 0.49
         r[:5] *= [1.7, 1.45, 1.25, 1.12, 1.05]
         self.x, self.parent = x, parent
@@ -816,7 +815,6 @@ def mountain():
         alive = (born > first) & (t < c[3][1] + 9)
         height0 = 46.0
         end = (height0 - stop)
-        head = np.minimum(s, end)
         tail = np.clip(s[:, None] - 7.0 * u, 0, end[:, None])
         z = height0 - tail
         gone = np.clip((s - end - 7.0) / 3, 0, 1)

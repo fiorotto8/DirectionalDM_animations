@@ -1,13 +1,20 @@
-# Private collaboration material
+# Private collaboration material: technical documents stay out
 /assets/
-/asset/
 /config/local.yaml
+*.pdf
+*.stp
+*.step
 
-# Working files, and the large copies of the films
+# Working files, and the large copies of the videos
 /film/build/
+/talks/build/
 /media/*/
 /media/*-1080p.mp4
 /media/*-720p.mp4
+!/media/talks/
+/media/talks/*
+!/media/talks/*-480p.mp4
+!/media/talks/*.jpg
 
 __pycache__/
 .venv/

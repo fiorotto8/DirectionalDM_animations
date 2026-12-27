@@ -1,12 +1,16 @@
 cff-version: 1.2.0
-message: "If you use this film or its source, please cite this repository."
-title: "The Invisible Wind: a film about dark matter and the CYGNO experiment"
+message: "If you use the film, the clips or their source, please cite them like this."
+title: "The Invisible Wind, and clips for talks: dark matter and the CYGNO experiment"
 version: 2.0.0
+date-released: 2026-12-27
 authors:
-  - name: "CYGNO animation contributors"
+  - family-names: Fiorina
+    given-names: Davide
+    orcid: "https://orcid.org/0000-0002-7104-257X"
+repository-code: "https://github.com/fiorotto8/DirectionalDM_animations"
 license:
-  - BSD-3-Clause
   - CC-BY-4.0
+  - BSD-3-Clause
 keywords:
   - dark matter
   - directional detection
