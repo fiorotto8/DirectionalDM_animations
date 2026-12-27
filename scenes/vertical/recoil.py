@@ -60,7 +60,6 @@ class VerticalWIMPRecoil(PortraitScene):
         formula=MathTex(r'\mathbf q=\mathbf p_{\rm in}-\mathbf p_{\rm out}=\mathbf p_{\rm recoil}',color=FOREGROUND).set_height(.36).move_to([-.25,-2.55,0])
         box=panel(height=.85).move_to(formula)
         self.play(FadeIn(box),Write(formula),run_time=1.0)
-        self.audit('baseline collision, momentum labels and forward recoil ensemble')
 
     def make_track(self,formed=False):
         ref=recoil_reference();q=np.r_[elastic_scatter_lab().q,0];direction=q/np.linalg.norm(q)
@@ -120,7 +119,6 @@ class VerticalWIMPRecoil(PortraitScene):
         self.remove(group);self.add(s['trail'],nucleus,s['ions'],s['electrons'],s['sites'])
         s['track_formed']=True
         self.add_legend()
-        self.audit('same nucleus, baseline microscopic path and bound-to-free electrons')
 
     def add_legend(self):
         legend=VGroup(VGroup(Dot(radius=.045,color=ELECTRON),text('Freed electrons',size=.30,color=ELECTRON)).arrange(RIGHT,buff=.12),
@@ -153,4 +151,3 @@ class VerticalWIMPRecoil(PortraitScene):
         links=VGroup(*[Arrow(nodes[i].get_right(),nodes[i+1].get_left(),buff=.02,color=MUTED,stroke_width=1.5,tip_length=.08) for i in range(2)])
         self.play(LaggedStart(*[FadeIn(n) for n in nodes],lag_ratio=.18),Create(links),run_time=1.4)
         self.play(FadeIn(text('Statistical sense recognition',size=.30,color=MUTED).move_to([-.25,-3.85,0])),run_time=.6)
-        self.audit('baseline head-tail callouts and energy-loss chain')

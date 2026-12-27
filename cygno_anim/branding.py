@@ -5,10 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
-from urllib.parse import urlsplit
 
 import numpy as np
-import qrcode
 from manim import (
     DOWN,
     RIGHT,
@@ -41,9 +39,7 @@ class BrandingSettings:
     """Validated values from the public branding configuration."""
 
     handle: str
-    page_url: str
     logo_path: Path
-    website_url: str
     website_qr_path: Path
     instagram_qr_path: Path
     watermark: str
@@ -71,17 +67,11 @@ def load_branding_settings() -> BrandingSettings:
     data = load_branding()
 
     handle = data.get("handle")
-    page_url = data.get("page_url")
     raw_logo_path = data.get("logo_path")
     signature = data.get("signature")
     outro = data.get("outro")
     if not isinstance(handle, str) or not handle.startswith("@"):
         raise ValueError("branding.handle must be an @-prefixed account name")
-    if not isinstance(page_url, str):
-        raise TypeError("branding.page_url must be a URL string")
-    parsed_url = urlsplit(page_url)
-    if parsed_url.scheme != "https" or not parsed_url.netloc:
-        raise ValueError("branding.page_url must be an absolute HTTPS URL")
     if not isinstance(raw_logo_path, str) or not raw_logo_path.strip():
         raise TypeError("branding.logo_path must be a non-empty path string")
     if not isinstance(signature, dict) or not isinstance(outro, dict):
@@ -94,7 +84,7 @@ def load_branding_settings() -> BrandingSettings:
     if not logo_path.is_file():
         raise FileNotFoundError(
             f"Missing private CYGNO logo: {logo_path}. "
-            "See README.md#private-inputs before rendering."
+            "See README.md."
         )
 
     background_opacity = signature.get("background_opacity")
@@ -108,9 +98,7 @@ def load_branding_settings() -> BrandingSettings:
 
     settings = BrandingSettings(
         handle=handle,
-        page_url=page_url,
         logo_path=logo_path,
-        website_url=data["website_url"],
         website_qr_path=ROOT / data["website_qr_path"],
         instagram_qr_path=ROOT / data["instagram_qr_path"],
         watermark=data["watermark"],
@@ -253,28 +241,8 @@ def add_brand_signature(scene: Scene) -> Group:
     return signature
 
 
-def _display_url(url: str) -> str:
-    parsed = urlsplit(url)
-    return f"{parsed.netloc}{parsed.path}".rstrip("/")
-
-
-def _qr_mobject(settings: BrandingSettings) -> ImageMobject:
-    qr = qrcode.QRCode(
-        version=None,
-        error_correction=qrcode.constants.ERROR_CORRECT_M,
-        box_size=12,
-        border=4,
-    )
-    qr.add_data(settings.page_url)
-    qr.make(fit=True)
-    pixels = np.asarray(qr.make_image(fill_color="black", back_color="white").convert("RGB"))
-    image = ImageMobject(pixels)
-    image.set_width(settings.qr_width)
-    return image
-
-
 def add_author_watermark(scene: Scene, settings: BrandingSettings) -> Text:
-    """Keep the user-supplied credit at the lower-right screen edge."""
+    """Keep the credit at the lower-right screen edge."""
     mark = Text(settings.watermark, font=FONT, color=FOREGROUND, weight="BOLD")
     mark.set_opacity(.55).set_z_index(2000)
 

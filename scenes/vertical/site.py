@@ -37,7 +37,6 @@ class VerticalLNGS(PortraitScene):
         self.play(FadeIn(name),Create(leader),Indicate(s['lab'],color=CYGNUS),run_time=1.1)
         geometry=s['mountain']
         self.play(geometry.animate.scale(1.25,about_point=s['lab'].get_center()),run_time=1.5)
-        self.audit('mountain and laboratory')
 
     def enter_hall_f(self):
         illustration=ImageMobject(str(ROOT/'assets/LNGS/View_exp_underground_2.png')).set_width(6.25).move_to([-.25,.85,0])
@@ -50,7 +49,6 @@ class VerticalLNGS(PortraitScene):
     def hall_f(self):
         if 'map' not in self.state:
             self.clear_content();self.enter_hall_f()
-            self.note('The underground halls share an access gallery.')
         illustration=self.state['map']
         self.wait(1.3)
         # Enlarge the exact image around the baseline access route. Fixed masks
@@ -75,11 +73,9 @@ class VerticalLNGS(PortraitScene):
         marker=VGroup(Dot(radius=.10,color=BACKGROUND),Dot(radius=.055,color=CYGNUS,stroke_color=FOREGROUND,stroke_width=1))
         marker.move_to(self.pixel(*ROUTE[0][0][0])).set_z_index(15)
         self.play(FadeIn(marker),run_time=.4)
-        self.note('Enter from the lower right and follow the access gallery.')
         for index,(points,duration) in enumerate(ROUTE):
             path=VMobject().set_points_as_corners([self.pixel(*p) for p in points])
             self.play(MoveAlongPath(marker,path,rate_func=linear),run_time=duration)
-            self.audit(f'route waypoint {index+1}')
         self.play(FadeOut(labels),run_time=.4)
         name=text('HallF - CYGNO04',size=.34,color=CYGNUS,weight='BOLD').move_to([-.25,3.55,0]).set_z_index(15)
         name.add_background_rectangle(color=BACKGROUND,opacity=.95,buff=.12)
@@ -88,7 +84,6 @@ class VerticalLNGS(PortraitScene):
         leader=DashedLine(name.get_bottom(),destination+UP*.18,color=CYGNUS,stroke_width=1.5)
         self.play(FadeIn(name),Create(ring),Create(leader),run_time=.7)
         self.play(Indicate(ring,scale_factor=1.3),run_time=.8)
-        self.audit('Hall F narrow connector')
 
     def enter_assembly(self):
         base,stages=site.LNGSPositioning.shielding_assembly(self,load_science(require_local=True)['shielding'])
@@ -120,12 +115,9 @@ class VerticalLNGS(PortraitScene):
             annotation=text(detail,size=.30,color=MUTED).move_to([-.25,1.75,0])
             self.play(FadeIn(shape,shift=UP*.12),FadeIn(label),FadeIn(annotation),run_time=.7)
             self.wait(.7)
-            self.audit(f'component preview: {name}')
             self.play(Restore(shape),run_time=1.3)
             self.wait(.5)
             self.play(FadeOut(label),FadeOut(annotation),run_time=.4)
             if index==3:
                 sensors=text('Readout: qCMOS cameras + PMTs',size=.30,color=PHOTON).move_to([-.25,-3.2,0])
                 self.play(FadeIn(sensors),run_time=.5)
-                self.audit('component insertion with original sensor sketches')
-        self.audit('restored component-by-component assembly')

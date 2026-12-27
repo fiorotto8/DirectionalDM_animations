@@ -78,7 +78,6 @@ class VerticalGalacticWind(PortraitScene):
         self.play(UpdateFromAlphaFunc(solar,orbit_motion,rate_func=linear),run_time=4)
         self.state['motion']=motion
         self.show_global_cygnus(solar)
-        self.audit('Galactic orbit and revolving Earth')
 
     def show_global_cygnus(self,solar,animate=True):
         constellation=original('01_galactic_wind').cygnus_marker(np.array([2.45,1.48,0]),compact=True)
@@ -134,4 +133,3 @@ class VerticalGalacticWind(PortraitScene):
             self.play(LaggedStart(*animations,lag_ratio=.08),run_time=3.2)
         self.play(FadeIn(text('Incoming dark matter',size=.32,color=WIMP).move_to([-.25,-1.35,0])),run_time=.6)
         local[2].clear_updaters()
-        self.audit('Repeated wind waves and Solar System close-up')

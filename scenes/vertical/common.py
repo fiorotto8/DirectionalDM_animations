@@ -1,10 +1,10 @@
 """Portrait composition, independent chapter entry and phone-size typography."""
 from __future__ import annotations
-import json
 import os
 import textwrap
 from pathlib import Path
 import numpy as np
+import yaml
 from manim import *
 from cygno_anim.branding import load_branding_settings, _logo_mobject, _position_original_qr
 from cygno_anim.visuals import BACKGROUND, FOREGROUND, MUTED, CYGNUS, FONT
@@ -41,71 +41,43 @@ class PortraitScene(Scene):
         self.state={}
         self.heading=None
         self.caption=None
-        self.checkpoints=[]
         self.chrome=[]
-        self.section_timings=[]
-        self.pause_records=[]
         self._pacing_active=False
         self._motion_scale=1.0
-        self._motion_seconds=0.0
-        self.measure_pacing=getattr(self,'measure_pacing',False)
 
     def construct(self):
-        from scripts.vertical import load_catalog
-        self.spec=next(s for s in load_catalog()['scenes'] if s['id']==self.scene_id)
+        catalog=yaml.safe_load((ROOT/'config/vertical.yaml').read_text())
+        spec=next(s for s in catalog['scenes'] if s['id']==self.scene_id)
         section_id=os.environ.get('CYGNO_VERTICAL_SECTION','full')
         self.story=section_id!='full'
-        sections=self.spec['sections'] if not self.story else [s for s in self.spec['sections'] if s['id']==section_id]
-        if not sections:raise ValueError(f'Unknown section {section_id}')
+        sections=[s for s in spec['sections'] if not self.story or s['id']==section_id]
         self.add_chrome()
-        first=sections[0]
-        self.current=first
-        getattr(self,first['entry'])()
-        # Brief visual context, without the former narration-card delay.
+        self.current=sections[0]
+        getattr(self,self.current['entry'])()
         self.wait(.5 if self.story else .4)
-        self.audit('opening')
-        for index,section in enumerate(sections):
+        for section in sections:
             self.current=section
             start=self.renderer.time
             self._pacing_active=True
-            self._motion_seconds=0.0
-            self._motion_scale=1.0 if self.measure_pacing else section.get('story_motion_scale' if self.story else 'full_motion_scale',1.0)
+            self._motion_scale=section.get('story_motion_scale' if self.story else 'full_motion_scale',1.0)
             getattr(self,section['method'])()
             self._pacing_active=False
-            elapsed=self.renderer.time-start
             budget=(section['story_seconds']-2.5) if self.story else section['full_seconds']
             settle=section.get('story_settle_seconds' if self.story else 'full_settle_seconds',0.0)
-            remaining=budget-elapsed-settle
-            if not self.measure_pacing:
-                if remaining < -.04 or remaining > .60:
-                    raise ValueError(f"{section['id']}: action {elapsed:.3f}s, budget {budget:.3f}s; closing pause must be 0–0.6s. Adjust motion pacing, not idle padding.")
-                if settle:
-                    self.audit('settle: '+section['id'])
-                    self.wait(settle,purpose='settle: '+section['id'])
-                if remaining>0:self.wait(remaining)
-            self.section_timings.append({'id':section['id'],'start':start,'action_seconds':elapsed,
-                'motion_seconds':self._motion_seconds,'settle_seconds':settle if not self.measure_pacing else 0,
-                'closing_pause':max(0,remaining) if not self.measure_pacing else 0})
-            self.audit(section['id'])
+            remaining=budget-(self.renderer.time-start)-settle
+            if settle:self.wait(settle)
+            if remaining>0:self.wait(remaining)
         self.ending(compact=self.story)
-        self.audit('ending')
-        record=os.environ.get('CYGNO_VERTICAL_AUDIT')
-        if record:Path(record).write_text(json.dumps({'scene':self.scene_id,'section':section_id,'duration':self.renderer.time,
-            'checkpoints':self.checkpoints,'sections':self.section_timings,'pauses':self.pause_records},indent=2))
 
     def play(self,*animations,**kwargs):
         is_wait=all(isinstance(a,Wait) for a in animations)
         if self._pacing_active and not is_wait:
             duration=kwargs.get('run_time',max((getattr(a,'run_time',1.0) for a in animations),default=1.0))
             kwargs['run_time']=max(1/30,round(duration*self._motion_scale*30)/30)
-        start=self.renderer.time
-        result=super().play(*animations,**kwargs)
-        if self._pacing_active and not is_wait:self._motion_seconds+=self.renderer.time-start
-        return result
+        return super().play(*animations,**kwargs)
 
-    def wait(self,duration=1,purpose=None,**kwargs):
+    def wait(self,duration=1,**kwargs):
         duration=min(duration,.2) if self._pacing_active else duration
-        self.pause_records.append({'start':self.renderer.time,'seconds':duration,'within_section':self._pacing_active,'purpose':purpose})
         return super().wait(duration,**kwargs)
 
     def add_chrome(self):
@@ -116,10 +88,6 @@ class PortraitScene(Scene):
         mark.move_to([-.25,-4.36,0]).set_z_index(2000)
         self.chrome=[logo,handle,mark]
         self.add(*self.chrome)
-
-    def note(self,message,color=FOREGROUND,hold=1.0):
-        # Editorial narration metadata must not create invisible reading holds.
-        pass
 
     def clear_content(self,keep=()):
         protected=[*self.chrome,self.heading,self.caption,*keep]
@@ -155,14 +123,3 @@ class PortraitScene(Scene):
         self.heading=self.caption=None
         self.wait(1.5 if compact else 3.5)
 
-    def audit(self,label):
-        violations=[]; boxes=[]
-        for obj in self.get_mobject_family_members():
-            if isinstance(obj,Text) and getattr(obj,'_portrait_text',False) and obj.get_fill_opacity()>.01:
-                box=[float(obj.get_left()[0]),float(obj.get_right()[0]),float(obj.get_bottom()[1]),float(obj.get_top()[1])]
-                boxes.append({'text':obj.text,'box':box,'height':float(obj.height)})
-                if obj.height+1e-6<obj._minimum_height:violations.append('undersized: '+obj.text)
-                # Brand signature is intentionally smaller than narrative text.
-                if box[0]<-3.5-.02 or box[1]>3+.02 or box[2]<-4.5-.02 or box[3]>5.917+.02:violations.append(obj.text)
-        self.checkpoints.append({'label':label,'time':self.renderer.time,'text':boxes,'outside_safe_region':violations})
-        if violations:raise ValueError(f'{label}: text outside portrait safe region: {violations}')

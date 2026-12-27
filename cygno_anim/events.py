@@ -13,41 +13,10 @@ class TrackSample:
     weights: np.ndarray
     kind: str
 
-    @property
-    def visible_integral(self) -> float:
-        return float(np.sum(self.weights))
-
-    @property
-    def end_to_end(self) -> float:
-        return float(np.linalg.norm(self.points[-1] - self.points[0]))
-
-    @property
-    def path_length(self) -> float:
-        return float(np.linalg.norm(np.diff(self.points, axis=0), axis=1).sum())
-
 
 def _normalise_visible(weights: np.ndarray, visible_integral: float) -> np.ndarray:
     weights = np.asarray(weights, dtype=float)
     return weights * (visible_integral / weights.sum())
-
-
-def simulate_er_track(seed: int = 31, visible_integral: float = 1.0) -> TrackSample:
-    """Longer, sparse and tortuous illustrative electron-recoil topology."""
-
-    rng = np.random.default_rng(seed)
-    n_points = 44
-    direction = np.array([1.0, 0.08])
-    points = [np.zeros(2)]
-    for index in range(1, n_points):
-        turn = rng.normal(0.0, 0.16)
-        c, s = np.cos(turn), np.sin(turn)
-        direction = np.array([c * direction[0] - s * direction[1], s * direction[0] + c * direction[1]])
-        direction /= np.linalg.norm(direction)
-        step = rng.uniform(0.075, 0.14)
-        points.append(points[-1] + step * direction)
-    points_array = np.asarray(points)
-    weights = _normalise_visible(rng.uniform(0.55, 1.15, n_points), visible_integral)
-    return TrackSample(points=points_array, weights=weights, kind="ER")
 
 
 def simulate_nr_track(seed: int = 43, visible_integral: float = 1.0) -> TrackSample:

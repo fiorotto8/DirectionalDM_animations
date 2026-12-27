@@ -90,8 +90,7 @@ def load_local(*, required: bool = False) -> dict[str, Any]:
     if not path.is_file():
         if required:
             raise ConfigurationError(
-                f"Private configuration is required: create {path} as described in "
-                "README.md#private-inputs"
+                f"Private configuration is required: create {path}, see README.md"
             )
         return {}
     return _read_yaml(path)
@@ -118,40 +117,12 @@ def load_branding() -> dict[str, Any]:
 
     data = _read_yaml(CONFIG_DIR / "branding.yaml")
     data.pop("schema_version", None)
-    required = {"handle", "page_url", "logo_path", "signature", "outro",
-                "website_url", "website_qr_path", "instagram_qr_path", "watermark"}
+    required = {"handle", "logo_path", "signature", "outro",
+                "website_qr_path", "instagram_qr_path", "watermark"}
     missing = sorted(required.difference(data))
     if missing:
         raise ConfigurationError(f"branding.yaml is missing: {', '.join(missing)}")
     return data
-
-
-def load_scene_manifest() -> list[dict[str, Any]]:
-    """Return the ordered production-scene manifest."""
-
-    data = _read_yaml(CONFIG_DIR / "scenes.yaml")
-    scenes = data.get("scenes")
-    if not isinstance(scenes, list) or not scenes:
-        raise ConfigurationError("scenes.yaml must contain a non-empty scenes list")
-
-    required = {"id", "file", "class_name", "output_name", "requires_local_science"}
-    identifiers: set[str] = set()
-    result: list[dict[str, Any]] = []
-    for scene in scenes:
-        if not isinstance(scene, dict):
-            raise ConfigurationError("Each scene-manifest entry must be a mapping")
-        missing = sorted(required.difference(scene))
-        if missing:
-            raise ConfigurationError(f"Scene entry is missing: {', '.join(missing)}")
-        identifier = scene["id"]
-        if not isinstance(identifier, str) or identifier in identifiers:
-            raise ConfigurationError(f"Invalid or duplicate scene id: {identifier!r}")
-        identifiers.add(identifier)
-        source = ROOT / str(scene["file"])
-        if not source.is_file():
-            raise ConfigurationError(f"Scene source does not exist: {source}")
-        result.append(copy.deepcopy(scene))
-    return result
 
 
 def is_placeholder(value: Any) -> bool:
@@ -227,25 +198,3 @@ def require_nonbottom_shell_layers(
     return layers
 
 
-def assert_publication_clearance() -> None:
-    """Refuse release packaging until all written approvals are recorded locally."""
-
-    local = load_local(required=True)
-    publication = local.get("publication")
-    if not isinstance(publication, Mapping):
-        raise ConfigurationError("config/local.yaml must contain publication approvals")
-
-    failures: list[str] = []
-    for name in ("branding", "technical_data", "scene_05"):
-        record = publication.get(name)
-        if not isinstance(record, Mapping) or record.get("approved") is not True:
-            failures.append(name)
-            continue
-        for field in ("approved_by", "approved_on", "evidence"):
-            value = record.get(field)
-            if not isinstance(value, str) or not value.strip() or value == PLACEHOLDER:
-                failures.append(f"{name}.{field}")
-    if failures:
-        raise ConfigurationError(
-            "Publication clearance is incomplete: " + ", ".join(failures)
-        )

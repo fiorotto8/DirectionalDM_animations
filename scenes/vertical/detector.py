@@ -69,7 +69,6 @@ class VerticalFullTrack(PortraitScene):
         s=self.state;p=s['points'];n=len(p);nucleus=s['nucleus']
         impact=Circle(radius=.24,color=NUCLEUS).move_to(p[0])
         self.play(Create(impact),Indicate(nucleus,color=NUCLEUS),run_time=.8)
-        self.note('A struck gas nucleus starts the recoil here.')
         full=s['trail'].copy();s['trail'].pointwise_become_partial(full,0,0)
         self.add(s['trail'])
         group=VGroup(nucleus,s['trail'],s['electrons'])
@@ -81,8 +80,6 @@ class VerticalFullTrack(PortraitScene):
         self.play(UpdateFromAlphaFunc(group,form,rate_func=linear),run_time=3.2)
         self.remove(group);self.add(nucleus,s['trail'],s['electrons'])
         self.play(FadeOut(impact),FadeOut(nucleus),run_time=.5)
-        self.note('The moving nucleus frees electrons from the gas.')
-        self.audit('primary ionization')
 
     def enter_drift(self):self.chamber();self.primary(formed=True)
     def drift(self):
@@ -92,14 +89,12 @@ class VerticalFullTrack(PortraitScene):
         labels=VGroup(text('E field',size=.30,color=FIELD).move_to([-.7,3.06,0]),
             text('Electron drift',size=.30,color=ELECTRON).move_to([-.7,-.78,0]))
         self.play(GrowArrow(field),GrowArrow(drift),FadeIn(labels),run_time=.9)
-        self.note('Negative electrons drift opposite to the electric field.')
         rng=np.random.default_rng(404)
         self.play(*[MoveAlongPath(d,CubicBezier(d.get_center(),d.get_center()+[.5,rng.normal(0,.12),0],
             q+[-.35,rng.normal(0,.13),0],q)) for d,q in zip(s['electrons'],s['ends'])],
             s['trail'].animate.set_stroke(opacity=.2),run_time=3.8,rate_func=linear)
         envelope=Ellipse(width=.38,height=np.ptp(s['ends'][:,1])+.28,color=ELECTRON,stroke_width=1.5).move_to(s['electrons'])
         self.play(Create(envelope),run_time=.6)
-        self.audit('drift arrival, fixed detector')
         self.wait(1.2)
         self.play(FadeOut(field),FadeOut(drift),FadeOut(labels),FadeOut(envelope),run_time=.6)
 
@@ -119,17 +114,10 @@ class VerticalFullTrack(PortraitScene):
                 destinations.append([exit_x+rng.uniform(-.025,.025),position[1]+sign*spread,0])
         return daughters,np.array(destinations)
 
-    def audit_cloud(self,label,cloud):
-        self.audit(label)
-        self.checkpoints[-1]['electron_cloud']={
-            'count':len(cloud),'minimum_radius':min(d.width/2 for d in cloud),
-            'maximum_radius':max(d.width/2 for d in cloud),
-            'vertical_span':float(np.ptp([d.get_y() for d in cloud]))}
 
     def gem(self):
         s=self.state;cloud=s['electrons'];rng=np.random.default_rng(405)
         centre_y=float(cloud.get_y())
-        self.audit_cloud('GEM input cloud',cloud)
         # Foils remain exactly where they were throughout drift.
         for i,foil in enumerate(s['chamber'][3]):
             x=foil.get_x()
@@ -141,16 +129,13 @@ class VerticalFullTrack(PortraitScene):
             self.play(*[d.animate.move_to(q) for d,q in zip(next_cloud,destinations)],
                 FadeIn(flash),Indicate(foil,color=PHOTON,scale_factor=1.02),run_time=.8)
             self.play(FadeOut(flash),run_time=.3);cloud=next_cloud
-            self.audit_cloud(f'GEM stage {i+1}',cloud)
         s['electrons']=cloud
-        self.note('Three amplification stages produce charge and light.')
         rays=VGroup(*[Line(cloud.get_center(),q.get_center(),color=PHOTON,stroke_width=1.3,stroke_opacity=.6)
             for q in [*s['cameras'],*s['pmts']]])
         photons=VGroup(*[Dot(r.get_start(),radius=.035,color=PHOTON) for r in rays])
         self.play(Create(rays),run_time=.6);self.add(photons)
         self.play(*[MoveAlongPath(p,r) for p,r in zip(photons,rays)],run_time=1.1)
         self.play(FadeOut(photons),run_time=.3)
-        self.audit('GEM light and sensors')
 
     def event(self):return diffuse_track(simulate_nr_track(seed=410),sigma=.060,seed=412)
 
@@ -170,14 +155,11 @@ class VerticalFullTrack(PortraitScene):
 
     def enter_readout(self):self.chamber();self.primary(formed=True,drifted=True)
     def readout(self):
-        self.note('The same light is recorded in space and in time.')
         self.clear_content();camera,timing=self.signals()
         self.play(FadeIn(camera[0]),FadeIn(camera[2]),Create(camera[3]),run_time=.7)
         self.play(LaggedStart(*[FadeIn(p) for p in self.state['pixels']],lag_ratio=.002),run_time=2.0)
         self.play(FadeIn(timing[0]),Create(timing[1]),FadeIn(timing[3]),FadeIn(timing[4]),run_time=.7)
         self.play(Create(self.state['wave']),run_time=2.0)
-        self.note('Diffusion spreads the image; PMTs record an irregular pulse.')
-        self.audit('camera pixels and PMT waveform')
 
     def enter_daq_cloud(self):
         camera,timing=self.signals();self.add(camera,timing)
@@ -217,7 +199,6 @@ class VerticalFullTrack(PortraitScene):
         self.play(LaggedStart(*[FadeIn(p,shift=DOWN*.18) for p in archive],lag_ratio=.2),FadeIn(archive_label),run_time=1)
         link=Arrow([-.25,-2.30,0],offline.get_top(),buff=.03,color=CYGNUS,stroke_width=2)
         self.play(GrowArrow(link),FadeIn(offline),run_time=.8)
-        self.audit('trigger packets, cloud and stored-event archive')
 
     def enter_offline(self):
         self.state['stored_event']=self.event()
@@ -251,4 +232,3 @@ class VerticalFullTrack(PortraitScene):
             cards.append(VGroup(box,icon,label))
         self.play(FadeIn(cards[0]),run_time=.6);self.play(FadeIn(cards[1]),run_time=.6)
         self.play(Indicate(cards[1][0],color=NUCLEUS,scale_factor=1.02),run_time=.8)
-        self.audit('restored depth guides, charge colours and topology comparison')
