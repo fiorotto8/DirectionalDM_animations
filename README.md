@@ -1,9 +1,15 @@
-# The Invisible Wind
+# The Invisible Wind · Il vento invisibile
 
-[![Watch the film](media/the-invisible-wind.jpg)](media/the-invisible-wind-720p.mp4)
+**A five-minute film about dark matter, and how the CYGNO experiment tries to catch it. In English and in Italian.**
 
-**A five-minute film about dark matter, and how the CYGNO experiment tries to catch it.**
-[Watch it](media/the-invisible-wind-720p.mp4) · [Subtitles](media/the-invisible-wind.srt) · [Narration](film/script.py) · [CYGNO](https://web.infn.it/cygnus/)
+| English | Italiano |
+|:---:|:---:|
+| [![Watch The Invisible Wind](media/the-invisible-wind.jpg)](media/the-invisible-wind-480p.mp4) | [![Guarda Il vento invisibile](media/il-vento-invisibile.jpg)](media/il-vento-invisibile-480p.mp4) |
+| [Watch](media/the-invisible-wind-480p.mp4) · [Subtitles](media/the-invisible-wind.srt) | [Guarda](media/il-vento-invisibile-480p.mp4) · [Sottotitoli](media/il-vento-invisibile.srt) |
+
+These are the small copies, with the subtitles in the picture; the 720p and 1080p films are too large for this repository.
+
+[Narration](film/script.py) · [CYGNO](https://web.infn.it/cygnus/)
 
 No one has ever seen the wind. We see the leaves move, and we know it's there.
 Dark matter works the same way, and the film follows that one image from
@@ -40,14 +46,14 @@ delete `film/build/frames/<shot>` to draw a shot again.
 | File | What it holds |
 |---|---|
 | [script.py](film/script.py) | the words, and the clock that everything else follows |
-| [voice/](film/voice) | one recording per line: the first ones set the clock, those in `new/` are heard |
+| [voice/](film/voice) | one recording per line: those in `en/` and `it/` are heard, the first ones (`*.ogg`) set the clock |
 | [nature.py](film/nature.py), [space.py](film/space.py), [props.py](film/props.py), [detector.py](film/detector.py) | one function per shot |
 | [kit.py](film/kit.py) | the few Blender helpers they share |
 | [sound.py](film/sound.py) | music, effects and mix |
 | [make.py](film/make.py) | render, titles, subtitles, final files |
 
-To change a sentence, edit it in `script.py` and replace its recording in `voice/new/`:
-sound and subtitles follow, and nothing is rendered again as long as the line fits before the next one.
+To change a sentence, edit it in `script.py`, replace its recording in `voice/en/` or `voice/it/`, and set its place in
+the `places.json` there: sound and subtitles follow, and nothing is rendered again as long as the line fits before the next one.
 `FILM_LANG=it python make.py` makes the Italian version, *Il vento invisibile*, from the same pictures.
 
 ## What is true, and what is drawn
@@ -63,7 +69,13 @@ Sources: [CYGNO-04 status, IDM 2026](https://indico.capa.unizar.es/event/40/cont
 [the CYGNO experiment](https://arxiv.org/abs/2306.04568) ·
 [dark matter searches underground at LNGS](https://indico.cern.ch/event/1556684/contributions/6614350/)
 
-The earlier Manim animations and Stories are kept on the branch `old-version`.
+## Branches
+
+| Branch | What it holds |
+|---|---|
+| `main` | this film, in both languages |
+| `old-version` | the earlier Manim animations and Stories |
+| `scientific-videos` | animations for conference talks, in development |
 
 ## Credits
 

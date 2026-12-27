@@ -1,16 +1,16 @@
 """The Invisible Wind: narration and clock.
 
 Picture, music and effects keep the clock of the first English recordings
-(film/voice/*.ogg). The words are heard in the new voices, film/voice/new/en
-and film/voice/new/it: a line starts on its cue, so a take can be replaced
-without rendering anything, as long as it fits before the next line.
+(film/voice/*.ogg). The words are heard in the recordings of film/voice/en and
+film/voice/it, placed by the places.json beside them. So a recording can be
+replaced without rendering anything, as long as it fits before the next line.
 
 A line is (voice, text, pause after it in seconds). He tells the everyday
 images, she tells the science.
 
-FILM_LANG=it makes the Italian version, FILM_VOICES=old the one with the first
-voices (film/voice/*.ogg and film/voice/it).
+FILM_LANG=it makes the Italian version.
 """
+import json
 import os
 import subprocess
 from functools import cache
@@ -19,8 +19,7 @@ from pathlib import Path
 FPS = 24
 VOICE = Path(__file__).parent / "voice"
 LANGUAGE = os.environ.get("FILM_LANG", "en")
-OLD = os.environ.get("FILM_VOICES", "new") == "old"
-TAKES = VOICE / {"en": ".", "it": "it"}[LANGUAGE] if OLD else VOICE / "new" / LANGUAGE
+TAKES = VOICE / LANGUAGE
 
 # shot: (silence before the first line, lines)
 SHOTS = {
@@ -177,10 +176,6 @@ ITALIAN = {
     "dawn": ["Nessuno ha mai visto il vento.",
              "Ma sotto una montagna, in Italia, qualcuno sta guardando le foglie."],
 }
-# the first voices still say the former last line of "leaves"
-FORMER = {"en": "Dark matter may turn out to be something else entirely. That's why we call it research.",
-          "it": "La materia oscura potrebbe rivelarsi tutt'altra cosa. È per questo che la chiamiamo ricerca."}
-BREATH = 0.35       # shortest silence between two lines
 
 # moments shared by the picture and the sound: (line, "start" or "end" of it, seconds from there)
 EVENTS = {
@@ -218,22 +213,19 @@ def clock(shot: str) -> tuple[list[tuple[float, float]], float]:
     return cues, round(t * FPS) / FPS
 
 
-def spoken(shot: str) -> list[tuple[float, float, str, Path]]:
-    """(start, end, text, recording) of each line as it is heard: it starts on its cue, or a breath
-    after the line before it. If its last word belongs to something on screen, a longer line starts earlier."""
-    cues, length = clock(shot)
+@cache
+def places() -> dict[str, dict[str, float]]:
+    """Of each line, in seconds of its shot: start and end of the words, and for a long one the pause where its
+    subtitle breaks. "lead" is the silence before the first word in the recording."""
+    return json.loads((TAKES / "places.json").read_text())
+
+
+def spoken(shot: str) -> list[tuple[dict[str, float], str, Path]]:
+    """(place, text, recording) of each line as it is heard."""
     words = ITALIAN[shot] if LANGUAGE == "it" else [text for _, text, _ in SHOTS[shot][1]]
-    if OLD and shot == "leaves":
-        words = [*words[:-1], FORMER[LANGUAGE]]
-    out, end = [], -BREATH
-    lands = {line for (s, _), (line, edge, _) in EVENTS.items() if s == shot and edge == "end" and not OLD}
-    for i, ((cue, cue_end), text) in enumerate(zip(cues, words, strict=True)):
-        path = TAKES / take(shot, i).name
-        early = min(0.5, max(0, seconds(path) - (cue_end - cue))) if i + 1 in lands else 0
-        start = max(cue - early, end + BREATH)
-        end = start + seconds(path)
-        assert start - cue < 0.6 and end < length, f"{shot} {i + 1} is too long: {text}"
-        out.append((start, end, text, path))
+    out = [(places()[f"{shot}_{i}"], text, TAKES / f"{shot}_{i}.flac") for i, text in enumerate(words, 1)]
+    ends = [0, *(place["end"] for place, _, _ in out)]
+    assert all(end < place["start"] for end, (place, _, _) in zip(ends, out)) and ends[-1] < clock(shot)[1], f"lines overlap in {shot}"
     return out
 
 

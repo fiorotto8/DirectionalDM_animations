@@ -2,8 +2,7 @@
 
 Renders every shot (finished frames are kept, so it can stop and resume),
 mixes the sound and writes ../media/the-invisible-wind-*.mp4 and .srt.
-With FILM_LANG=it the same pictures become ../media/il-vento-invisibile-*;
-with FILM_VOICES=old the names get "-old-voices".
+With FILM_LANG=it the same pictures become ../media/il-vento-invisibile-*.
 """
 import os
 import shutil
@@ -24,7 +23,7 @@ FILES = {"nature.py": ("tree", "leaves", "dawn", "bicycle", "swan", "mountain"),
          "props.py": ("scales", "apple", "billiards"), "detector.py": ("box", "recoil", "avalanche", "photo")}
 FONTS = Path("C:/Windows/Fonts")
 IT = script.LANGUAGE == "it"
-NAME = ("il-vento-invisibile" if IT else "the-invisible-wind") + ("-old-voices" if script.OLD else "")
+NAME = "il-vento-invisibile" if IT else "the-invisible-wind"
 CARDS, MIX = BUILD / ("cards-it" if IT else "cards"), BUILD / f"mix-{NAME}.wav"
 TITLE, TAGLINE, SIMULATED, CREDIT = (
     ("Il vento invisibile", "la ricerca della materia oscura sotto il Gran Sasso", "immagine simulata", "un film di Davide Fiorina") if IT else
@@ -111,22 +110,20 @@ def halve(text, after=""):
 
 
 def subtitles(path):
-    """One or two even lines of about 42 letters; longer sentences are split in time, at a comma or a full stop."""
+    """One or two even lines of about 42 letters; a longer sentence is divided at a comma or a full stop, where the voice pauses."""
     rows = lambda text: [text] if len(text) <= 42 else halve(text)  # noqa: E731
     entries = []
     for shot, t0 in script.starts().items():
-        for a, b, text, _ in script.spoken(shot):
-            blocks = [text] if max(map(len, rows(text))) <= 45 else halve(text, ".,?")
-            total, at = sum(map(len, blocks)), t0 + a
-            for x in blocks:
-                span = (b - a) * len(x) / total
-                entries.append((at, at + span + (0.25 if x is blocks[-1] else 0), "\n".join(rows(x))))
-                at += span
+        for place, text, _ in script.spoken(shot):
+            blocks = halve(text, ".,?") if "break" in place else [text]
+            times = [place[k] for k in ("start", "break", "end") if k in place]
+            for k, x in enumerate(blocks):
+                entries.append((t0 + times[k], t0 + times[k + 1] + (0.25 if x is blocks[-1] else 0), "\n".join(rows(x))))
     path.write_text("\n".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{t}\n" for i, (a, b, t) in enumerate(entries, 1)), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- assembly
-def assemble(name, size=H, crf=16, preset="slow", audio="256k"):
+def assemble(name, size=H, crf=16, preset="slow", audio="320k"):
     MEDIA.mkdir(exist_ok=True)
     srt = MEDIA / f"{NAME}.srt"
     subtitles(srt)
@@ -159,10 +156,19 @@ def assemble(name, size=H, crf=16, preset="slow", audio="256k"):
     subprocess.run(cmd, check=True)
 
 
+def small():
+    """The copy for phones and for the repository: about 20 MB, with the subtitles in the picture."""
+    style = "FontName=Liberation Sans,FontSize=16,Outline=1,Shadow=0,MarginV=14,MarginL=20,MarginR=20"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{NAME}-720p.mp4", "-map", "0:v", "-map", "0:a", "-c:a", "copy",
+                    "-vf", f"scale=854:-2,subtitles={NAME}.srt:force_style='{style}'", "-c:v", "libx264", "-profile:v", "main", "-pix_fmt", "yuv420p",
+                    "-crf", "30", "-maxrate", "900k", "-bufsize", "1800k", "-movflags", "+faststart", f"{NAME}-480p.mp4"], check=True, cwd=MEDIA)
+
+
 if __name__ == "__main__":
     render()
     subprocess.run([sys.executable, str(HERE / "sound.py")], check=True)
     assemble(f"{NAME}-1080p.mp4")
-    assemble(f"{NAME}-720p.mp4", 720, 25, audio="160k")
+    assemble(f"{NAME}-720p.mp4", 720, 25, audio="192k")
+    small()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cards()[0][1] + 2:.2f}", "-i", str(MEDIA / f"{NAME}-1080p.mp4"),
                     "-frames:v", "1", "-vf", "scale=1280:-2", "-q:v", "3", str(MEDIA / f"{NAME}.jpg")], check=True)

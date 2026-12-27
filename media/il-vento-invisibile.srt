@@ -1,0 +1,307 @@
+1
+00:00:03,200 --> 00:00:05,366
+Nessuno ha mai visto il vento.
+
+2
+00:00:06,523 --> 00:00:09,522
+Vediamo muoversi le foglie,
+e sappiamo che c'è.
+
+3
+00:00:10,742 --> 00:00:14,060
+Sopra di noi c'è qualcosa
+di altrettanto invisibile.
+
+4
+00:00:14,221 --> 00:00:18,482
+Riempie tutta la galassia, e la
+conosciamo solo da ciò che muove.
+
+5
+00:00:18,824 --> 00:00:20,785
+La chiamiamo materia oscura.
+
+6
+00:00:27,058 --> 00:00:31,449
+Prendiamo una galassia. Cento
+miliardi di soli, che girano insieme.
+
+7
+00:00:31,586 --> 00:00:35,935
+Le stelle più esterne corrono così
+veloci che dovrebbero volare via,
+
+8
+00:00:35,935 --> 00:00:38,087
+come gocce da un ombrello che gira.
+
+9
+00:00:39,309 --> 00:00:41,390
+E invece restano.
+
+10
+00:00:42,085 --> 00:00:43,528
+Che cosa le trattiene?
+
+11
+00:00:44,821 --> 00:00:47,735
+Qualcosa che non fa luce, e non fa ombra.
+
+12
+00:00:51,133 --> 00:00:55,414
+Prendiamo una bilancia. Su un
+piatto, tutto ciò che conosciamo.
+
+13
+00:00:55,694 --> 00:00:59,293
+Le stelle, i pianeti, il mare, tu, e io.
+
+14
+00:01:00,039 --> 00:01:02,853
+Sull'altro piatto, la materia oscura.
+
+15
+00:01:05,003 --> 00:01:08,984
+Pesa più di cinque volte tanto.
+E non riusciamo a vederla.
+
+16
+00:01:11,108 --> 00:01:14,122
+E non è solo lassù.
+Dovrebbe essere anche qui.
+
+17
+00:01:14,837 --> 00:01:19,351
+Se la materia oscura è fatta di
+particelle, come molti di noi sospettano,
+
+18
+00:01:19,351 --> 00:01:23,074
+milioni potrebbero attraversare
+questa mela ogni secondo.
+
+19
+00:01:23,185 --> 00:01:28,169
+Non lasciano traccia. Attraversano
+i muri, le montagne, e noi.
+
+20
+00:01:28,292 --> 00:01:30,393
+Come se il mondo fosse di vetro.
+
+21
+00:01:34,417 --> 00:01:37,934
+Ma come si cattura un vento
+che attraversa ogni cosa?
+
+22
+00:01:38,698 --> 00:01:41,822
+Per prima cosa, bisogna
+capire da dove viene.
+
+23
+00:01:42,321 --> 00:01:46,328
+Immaginate una giornata senza
+vento. Non si muove una foglia.
+
+24
+00:01:47,776 --> 00:01:50,021
+Ora, salite in bicicletta.
+
+25
+00:01:52,437 --> 00:01:56,099
+Sentite il vento in faccia.
+Ma l'aria non si è mossa.
+
+26
+00:01:56,995 --> 00:01:58,063
+Voi, sì.
+
+27
+00:02:00,425 --> 00:02:04,416
+Il nostro Sole fa lo stesso. Ci
+porta attraverso la galassia,
+
+28
+00:02:04,416 --> 00:02:07,080
+a più di duecento chilometri al secondo.
+
+29
+00:02:07,226 --> 00:02:10,110
+Da Roma a Parigi, in cinque secondi.
+
+30
+00:02:10,535 --> 00:02:14,570
+Così la materia oscura dovrebbe
+venirci incontro come un vento,
+
+31
+00:02:14,570 --> 00:02:16,587
+dalla direzione in cui andiamo.
+
+32
+00:02:17,592 --> 00:02:22,082
+Nel cielo, quella direzione
+ha un nome. Cygnus, il Cigno.
+
+33
+00:02:22,568 --> 00:02:27,248
+E CYGNO, con la ipsilon, è il
+nome del nostro esperimento.
+
+34
+00:02:28,898 --> 00:02:34,242
+Con il passare delle ore, il Cigno attraversa
+il cielo, e il vento gira con lui.
+
+35
+00:02:34,427 --> 00:02:40,384
+Nulla, sulla Terra, fa così. Non le rocce,
+non l'aria, non i nostri strumenti.
+
+36
+00:02:40,529 --> 00:02:43,977
+Solo ciò che viene da oltre la
+Terra può seguire le stelle.
+
+37
+00:02:46,317 --> 00:02:49,315
+Ma per sentire un
+sussurro, serve silenzio.
+
+38
+00:02:49,744 --> 00:02:54,803
+E il cielo è rumoroso. Ci piovono
+addosso particelle, giorno e notte.
+
+39
+00:02:54,944 --> 00:02:58,420
+Così siamo andati sotto il
+Gran Sasso, in Abruzzo,
+
+40
+00:02:58,420 --> 00:03:01,290
+al riparo di millequattrocento
+metri di roccia.
+
+41
+00:03:01,482 --> 00:03:05,474
+Quaggiù, quella pioggia è un
+milione di volte più rada.
+
+42
+00:03:06,675 --> 00:03:09,368
+Qui sta nascendo il nostro
+prossimo rivelatore.
+
+43
+00:03:09,368 --> 00:03:11,753
+Un muro d'acqua. Un guscio di rame.
+
+44
+00:03:12,327 --> 00:03:15,256
+E al centro, una scatola quasi vuota.
+
+45
+00:03:16,252 --> 00:03:21,096
+Quasi. Dentro c'è un gas, leggero più
+o meno come l'aria che respirate.
+
+46
+00:03:23,433 --> 00:03:28,777
+Perché un gas? Immaginate un biliardo,
+con una biglia che nessuno può vedere.
+
+47
+00:03:29,501 --> 00:03:32,380
+All'improvviso, un'altra
+biglia scappa via.
+
+48
+00:03:34,220 --> 00:03:38,101
+Non avete visto che cosa l'ha
+colpita. Ma guardate dove va,
+
+49
+00:03:38,101 --> 00:03:40,537
+e capirete da dove è arrivato il colpo.
+
+50
+00:03:41,843 --> 00:03:48,084
+Nella nostra scatola, le biglie sono atomi di
+elio. E in un gas, hanno spazio per correre.
+
+51
+00:03:48,447 --> 00:03:52,343
+Molto, molto di rado, uno di
+loro potrebbe essere colpito.
+
+52
+00:03:53,193 --> 00:03:57,454
+Balza in avanti, strappa elettroni
+al gas, e lascia una scia.
+
+53
+00:03:57,604 --> 00:03:59,754
+Come impronte nella neve fresca.
+
+54
+00:04:01,288 --> 00:04:06,442
+Un campo elettrico porta la scia,
+intatta, fino al bordo della scatola.
+
+55
+00:04:07,167 --> 00:04:12,161
+Lì, in fori sottili come un capello,
+ogni elettrone scatena una valanga.
+
+56
+00:04:12,346 --> 00:04:14,297
+E la valanga brilla.
+
+57
+00:04:16,642 --> 00:04:19,271
+Nel buio, una fotocamera aspetta.
+
+58
+00:04:20,980 --> 00:04:24,099
+Ed eccolo. Il ritratto
+di un atomo in volo.
+
+59
+00:04:24,393 --> 00:04:27,756
+Tutto il viaggio, non più lungo
+di un granello di sabbia.
+
+60
+00:04:30,508 --> 00:04:35,513
+Una foto sola non prova nulla. Una
+foglia può muoversi per mille motivi.
+
+61
+00:04:37,466 --> 00:04:41,208
+Ma quando cento foglie si piegano
+tutte dalla stessa parte,
+
+62
+00:04:41,960 --> 00:04:43,498
+quello è il vento.
+
+63
+00:04:46,442 --> 00:04:50,698
+Non è ancora successo. Né
+a noi, né a nessun altro.
+
+64
+00:04:50,837 --> 00:04:55,661
+Quel giorno sapremo, finalmente,
+che cosa tiene insieme le galassie.
+
+65
+00:04:58,750 --> 00:05:00,946
+Nessuno ha mai visto il vento.
+
+66
+00:05:02,534 --> 00:05:07,124
+Ma sotto una montagna, in Italia,
+qualcuno sta guardando le foglie.

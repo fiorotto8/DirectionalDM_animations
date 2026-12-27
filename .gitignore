@@ -3,10 +3,11 @@
 /asset/
 /config/local.yaml
 
-# Working files, and the full-size master
+# Working files, and the large copies of the films
 /film/build/
 /media/*/
 /media/*-1080p.mp4
+/media/*-720p.mp4
 
 __pycache__/
 .venv/

@@ -337,11 +337,11 @@ def read(path):
 
 def write_voices():
     for shot in script.SHOTS:
-        for start, _, _, path in script.spoken(shot):
-            x = band(read(path), 85, 14000)
+        for place, _, path in script.spoken(shot):
+            x = band(read(path), 75, 18000)
             loud = np.sqrt(np.mean(x[np.abs(x) > 0.02 * np.abs(x).max()] ** 2))
             x = np.tanh(x / loud * 0.115 * 1.25) / 1.25                    # same loudness for both, peaks held softly
-            add(voice, START[shot] + start, x)
+            add(voice, START[shot] + place["start"] - place["lead"], x)
 
 
 def reverb(x, d=3.2, damp=3200):
@@ -373,13 +373,18 @@ def mix():
     return out, bed * duck[:, None] + fx * (0.35 + 0.65 * duck)[:, None], talk
 
 
-def save(path, x, target=-16.0):
-    """Write at the loudness of web video; only stray peaks touch the limiter."""
-    raw, pcm = np.float32(x).tobytes(), ["-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-"]
-    log = subprocess.run(["ffmpeg", "-hide_banner", *pcm, "-af", "ebur128=framelog=quiet", "-f", "null", "-"], input=raw, capture_output=True, check=True).stderr.decode()
-    gain = target - float(log.rsplit("I:", 1)[1].split()[0])
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *pcm, "-af", f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=3:release=60:level=disabled,aresample={SR}",
-                    "-c:a", "pcm_s24le", str(path)], input=raw, check=True)
+def save(path, x, target=-16.0, ceiling=-3.4):
+    """Write at the loudness of web video. The limiter works on true peaks, and leaves room for the 2 dB that AAC can add."""
+    raw, gain = np.float32(x).tobytes(), 0.0
+    for _ in range(4):                                      # the limiter takes a little loudness away: put it back
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", "-af",
+                        f"volume={gain:.3f}dB,aresample=192000,alimiter=limit={10 ** (ceiling / 20):.4f}:attack=3:release=60:level=disabled,aresample={SR}",
+                        "-c:a", "pcm_s24le", str(path)], input=raw, check=True)
+        log = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af", "ebur128=framelog=quiet", "-f", "null", "-"], capture_output=True, check=True).stderr.decode()
+        off = target - float(log.rsplit("I:", 1)[1].split()[0])
+        if abs(off) < 0.05:
+            break
+        gain += off
 
 
 if __name__ == "__main__":

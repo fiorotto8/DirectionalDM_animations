@@ -1,0 +1,299 @@
+1
+00:00:03,200 --> 00:00:05,505
+No one has ever seen the wind.
+
+2
+00:00:06,523 --> 00:00:09,562
+We see the leaves move,
+and we know it's there.
+
+3
+00:00:10,792 --> 00:00:13,995
+Above our heads, there is
+something just as invisible.
+
+4
+00:00:14,171 --> 00:00:18,357
+It fills our whole galaxy, and we
+know it only by what it moves.
+
+5
+00:00:18,824 --> 00:00:20,536
+We call it dark matter.
+
+6
+00:00:27,158 --> 00:00:31,075
+Take a galaxy. A hundred
+billion suns, turning together.
+
+7
+00:00:31,486 --> 00:00:35,371
+The outermost stars move so fast
+that they ought to fly away,
+
+8
+00:00:35,371 --> 00:00:37,588
+like drops from a spinning umbrella.
+
+9
+00:00:39,309 --> 00:00:40,482
+But they stay.
+
+10
+00:00:42,085 --> 00:00:44,101
+So, what is holding them?
+
+11
+00:00:44,821 --> 00:00:48,304
+Something that gives no
+light, and casts no shadow.
+
+12
+00:00:51,083 --> 00:00:55,509
+Take a pair of scales. On one
+side, put everything we know.
+
+13
+00:00:55,694 --> 00:00:58,960
+The stars, the planets,
+the sea, you and me.
+
+14
+00:01:00,178 --> 00:01:02,853
+On the other side, the dark matter.
+
+15
+00:01:05,003 --> 00:01:09,104
+It weighs more than five times
+as much. And we can't see it.
+
+16
+00:01:11,058 --> 00:01:14,965
+And it isn't only out there.
+It should be here, too.
+
+17
+00:01:15,237 --> 00:01:19,158
+If dark matter is made of
+particles, as many of us suspect,
+
+18
+00:01:19,158 --> 00:01:22,601
+millions of them could be
+crossing this apple every second.
+
+19
+00:01:22,985 --> 00:01:27,680
+They leave no mark. They pass through
+walls, through mountains, through us.
+
+20
+00:01:27,792 --> 00:01:30,237
+As if the world were made of glass.
+
+21
+00:01:34,417 --> 00:01:37,710
+So how do you catch a wind
+that blows through everything?
+
+22
+00:01:38,698 --> 00:01:41,483
+First, you work out where it comes from.
+
+23
+00:01:42,321 --> 00:01:46,128
+Picture a perfectly still
+day. Not a leaf is moving.
+
+24
+00:01:47,776 --> 00:01:49,817
+Now, get on a bicycle.
+
+25
+00:01:52,437 --> 00:01:56,144
+There's a wind in your face.
+But the air hasn't moved.
+
+26
+00:01:56,995 --> 00:01:57,878
+You have.
+
+27
+00:02:00,425 --> 00:02:04,146
+Our Sun is doing the same. It
+carries us around the galaxy,
+
+28
+00:02:04,146 --> 00:02:07,070
+at more than two hundred
+kilometres every second.
+
+29
+00:02:07,226 --> 00:02:09,845
+Rome to Paris, in five seconds.
+
+30
+00:02:10,785 --> 00:02:15,650
+So dark matter should reach us as a
+headwind, from the direction we are heading.
+
+31
+00:02:17,592 --> 00:02:22,117
+In the sky, that direction
+has a name. Cygnus, the Swan.
+
+32
+00:02:22,568 --> 00:02:27,847
+The Italian word is cigno. And CYGNO
+is the name of our experiment.
+
+33
+00:02:29,198 --> 00:02:33,759
+As the hours pass, the Swan crosses
+the sky, and the wind turns with it.
+
+34
+00:02:34,627 --> 00:02:39,761
+Nothing on Earth does that. Not the rocks,
+not the air, not our own instruments.
+
+35
+00:02:39,879 --> 00:02:43,461
+Only something from beyond the
+Earth can follow the stars.
+
+36
+00:02:46,317 --> 00:02:49,061
+But to hear a whisper, you need silence.
+
+37
+00:02:50,094 --> 00:02:54,505
+And the sky is noisy. Particles
+rain down on us, day and night.
+
+38
+00:02:54,844 --> 00:02:58,171
+So we went under the Gran
+Sasso, in central Italy,
+
+39
+00:02:58,171 --> 00:03:00,651
+beneath fourteen hundred metres of rock.
+
+40
+00:03:01,382 --> 00:03:04,720
+Down here, that rain is
+a million times thinner.
+
+41
+00:03:06,675 --> 00:03:11,903
+This is where our next detector is taking
+shape. A wall of water. A shell of copper.
+
+42
+00:03:12,327 --> 00:03:15,616
+And at the centre, a box
+that is almost empty.
+
+43
+00:03:16,252 --> 00:03:21,336
+Almost. Inside there is gas, about as
+thin as the air you are breathing.
+
+44
+00:03:23,433 --> 00:03:28,742
+Why gas? Imagine a game of billiards,
+with a cue ball that nobody can see.
+
+45
+00:03:29,501 --> 00:03:31,901
+Suddenly, a ball runs away.
+
+46
+00:03:34,220 --> 00:03:37,807
+You never saw what hit it.
+But look at where it goes,
+
+47
+00:03:37,807 --> 00:03:40,138
+and you can tell where the blow came from.
+
+48
+00:03:42,043 --> 00:03:48,070
+In our box, the billiard balls are atoms of
+helium. And in a gas, they have room to run.
+
+49
+00:03:48,815 --> 00:03:52,193
+Once in a very long while,
+one of them could be struck.
+
+50
+00:03:53,193 --> 00:03:57,459
+It leaps forward, tearing electrons
+from the gas, and leaves a trail.
+
+51
+00:03:57,604 --> 00:04:00,029
+Like footprints in fresh snow.
+
+52
+00:04:01,338 --> 00:04:05,799
+An electric field draws the trail,
+intact, to the edge of the box.
+
+53
+00:04:07,267 --> 00:04:12,011
+There, in holes as thin as a hair,
+each electron sets off an avalanche.
+
+54
+00:04:12,346 --> 00:04:14,022
+And the avalanche shines.
+
+55
+00:04:16,642 --> 00:04:19,216
+In the dark, a camera is waiting.
+
+56
+00:04:20,980 --> 00:04:24,278
+And here it is. The portrait
+of an atom in flight.
+
+57
+00:04:24,582 --> 00:04:27,606
+The whole journey, no longer
+than a grain of sand.
+
+58
+00:04:30,508 --> 00:04:35,448
+One picture proves nothing. A single
+leaf can move for a thousand reasons.
+
+59
+00:04:37,466 --> 00:04:40,415
+But when a hundred leaves
+all lean the same way,
+
+60
+00:04:41,960 --> 00:04:43,163
+that is the wind.
+
+61
+00:04:46,742 --> 00:04:50,399
+It hasn't happened yet.
+Not to us, not to anyone.
+
+62
+00:04:50,537 --> 00:04:56,020
+The day it does, we will know, at last,
+what holds the galaxies together.
+
+63
+00:04:58,750 --> 00:05:00,891
+No one has ever seen the wind.
+
+64
+00:05:02,534 --> 00:05:06,441
+But under a mountain, in Italy,
+someone is watching the leaves.
