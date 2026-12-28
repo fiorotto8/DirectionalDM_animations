@@ -604,13 +604,18 @@ def encoder(path):
                              *TAGS, "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-movflags", "+faststart", str(path)], stdin=subprocess.PIPE)
 
 
+# without the grain a GIF is much lighter
+GIF = ("fps=10,scale=480:-2:flags=lanczos,hqdn3d=4:3:12:12,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];"
+       "[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle")
+
+
 def smaller(folder, name):
-    """The 720p and 480p copies of a clip, and a small still."""
+    """The 720p and 480p copies of a clip, and the GIF of the front page, which rests on its last picture."""
     ff = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i"]
     for rows, crf in ((720, 19), (480, 22)):
         subprocess.run([*ff, str(folder / f"{name}-1080p.mp4"), "-vf", f"scale=-2:{rows}:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
                         "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(folder / f"{name}-{rows}p.mp4")], check=True)
-    subprocess.run([*ff, str(folder / f"{name}.png"), "-vf", "scale=960:-1:flags=lanczos", "-q:v", "3", str(folder / f"{name}.jpg")], check=True)
+    subprocess.run([*ff, str(folder / f"{name}-1080p.mp4"), "-filter_complex", GIF, "-final_delay", "250", str(folder / f"{name}.gif")], check=True)
 
 
 if __name__ == "__main__":

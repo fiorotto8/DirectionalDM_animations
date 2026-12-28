@@ -164,6 +164,21 @@ def small():
                     "-crf", "30", "-maxrate", "900k", "-bufsize", "1800k", "-movflags", "+faststart", f"{NAME}-480p.mp4"], check=True, cwd=MEDIA)
 
 
+def preview():
+    """A silent GIF for the front page: ten moments, a second and a half each."""
+    moments = {"galaxy": 10, "apple": 16, "bicycle": 14, "swan": 14.5, "mountain": 5.5, "box": 10.5,
+               "billiards": script.event("billiards", "hit") - 0.4, "recoil": 9, "avalanche": 5.5, "leaves": 12}
+    cmd = ["ffmpeg", "-v", "error", "-y"]
+    for shot, t in moments.items():
+        cmd += ["-ss", f"{script.starts()[shot] + t:.2f}", "-t", "1.5", "-i", str(MEDIA / f"{NAME}-1080p.mp4")]
+    face = (FONTS / "GARA.TTF").as_posix().replace(":", r"\:")
+    # without the grain a GIF is much lighter
+    subprocess.run([*cmd, "-filter_complex", f"concat=n={len(moments)},fps=10,scale=640:-2:flags=lanczos,hqdn3d=4:3:12:12,"
+                    f"drawtext=fontfile='{face}':text='The Invisible Wind · Davide Fiorina · CC BY 4.0':x=12:y=h-22:fontsize=15:fontcolor=white@0.75,"
+                    "split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle",
+                    str(MEDIA / f"{NAME}.gif")], check=True)
+
+
 if __name__ == "__main__":
     render()
     subprocess.run([sys.executable, str(HERE / "sound.py")], check=True)
@@ -172,3 +187,5 @@ if __name__ == "__main__":
     small()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{cards()[0][1] + 2:.2f}", "-i", str(MEDIA / f"{NAME}-1080p.mp4"),
                     "-frames:v", "1", "-vf", "scale=1280:-2", "-q:v", "3", str(MEDIA / f"{NAME}.jpg")], check=True)
+    if not IT:
+        preview()

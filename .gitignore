@@ -14,7 +14,7 @@
 !/media/talks/
 /media/talks/*
 !/media/talks/*-480p.mp4
-!/media/talks/*.jpg
+!/media/talks/*.gif
 
 __pycache__/
 .venv/
