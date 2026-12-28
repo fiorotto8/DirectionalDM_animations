@@ -63,9 +63,9 @@ the sea, you and me.
 On the other side, the dark matter.
 
 15
-00:01:05,003 --> 00:01:09,104
+00:01:05,003 --> 00:01:08,860
 It weighs more than five times
-as much. And we can't see it.
+as much. And it is invisible.
 
 16
 00:01:11,058 --> 00:01:14,965
@@ -73,12 +73,11 @@ And it isn't only out there.
 It should be here, too.
 
 17
-00:01:15,237 --> 00:01:19,158
-If dark matter is made of
-particles, as many of us suspect,
+00:01:15,608 --> 00:01:17,868
+If dark matter is made of particles,
 
 18
-00:01:19,158 --> 00:01:22,601
+00:01:17,868 --> 00:01:21,276
 millions of them could be
 crossing this apple every second.
 
@@ -143,9 +142,9 @@ In the sky, that direction
 has a name. Cygnus, the Swan.
 
 32
-00:02:22,568 --> 00:02:27,847
-The Italian word is cigno. And CYGNO
-is the name of our experiment.
+00:02:22,742 --> 00:02:27,202
+From that Latin name comes the
+name of our experiment: CYGNO.
 
 33
 00:02:29,198 --> 00:02:33,759
@@ -219,81 +218,103 @@ But look at where it goes,
 and you can tell where the blow came from.
 
 48
-00:03:42,043 --> 00:03:48,070
+00:03:41,783 --> 00:03:46,643
+For decades, all over the world, we have
+searched for that blow in many ways,
+
+49
+00:03:46,643 --> 00:03:48,783
+with larger and larger detectors.
+
+50
+00:03:49,693 --> 00:03:52,923
+Most of them listen for
+the click of the ball.
+
+51
+00:03:52,923 --> 00:03:55,271
+We want to see where the blow comes from.
+
+52
+00:03:56,093 --> 00:03:59,760
+In a liquid or a crystal,
+the ball stops at once.
+
+53
+00:04:00,593 --> 00:04:06,620
 In our box, the billiard balls are atoms of
 helium. And in a gas, they have room to run.
 
-49
-00:03:48,815 --> 00:03:52,193
-Once in a very long while,
-one of them could be struck.
+54
+00:04:08,041 --> 00:04:10,735
+Once in a while, one of
+them could be struck.
 
-50
-00:03:53,193 --> 00:03:57,459
+55
+00:04:11,735 --> 00:04:16,001
 It leaps forward, tearing electrons
 from the gas, and leaves a trail.
 
-51
-00:03:57,604 --> 00:04:00,029
+56
+00:04:16,145 --> 00:04:18,570
 Like footprints in fresh snow.
 
-52
-00:04:01,338 --> 00:04:05,799
+57
+00:04:19,880 --> 00:04:24,340
 An electric field draws the trail,
 intact, to the edge of the box.
 
-53
-00:04:07,267 --> 00:04:12,011
+58
+00:04:25,808 --> 00:04:30,553
 There, in holes as thin as a hair,
 each electron sets off an avalanche.
 
-54
-00:04:12,346 --> 00:04:14,022
+59
+00:04:30,887 --> 00:04:32,564
 And the avalanche shines.
 
-55
-00:04:16,642 --> 00:04:19,216
+60
+00:04:35,183 --> 00:04:37,758
 In the dark, a camera is waiting.
 
-56
-00:04:20,980 --> 00:04:24,278
+61
+00:04:39,522 --> 00:04:42,820
 And here it is. The portrait
 of an atom in flight.
 
-57
-00:04:24,582 --> 00:04:27,606
+62
+00:04:43,124 --> 00:04:46,148
 The whole journey, no longer
 than a grain of sand.
 
-58
-00:04:30,508 --> 00:04:35,448
-One picture proves nothing. A single
+63
+00:04:49,050 --> 00:04:54,159
+One picture is a beginning. A single
 leaf can move for a thousand reasons.
 
-59
-00:04:37,466 --> 00:04:40,415
+64
+00:04:56,007 --> 00:04:58,956
 But when a hundred leaves
 all lean the same way,
 
-60
-00:04:41,960 --> 00:04:43,163
+65
+00:05:00,502 --> 00:05:01,705
 that is the wind.
 
-61
-00:04:46,742 --> 00:04:50,399
-It hasn't happened yet.
-Not to us, not to anyone.
+66
+00:05:05,950 --> 00:05:08,181
+That is the day we are working for.
 
-62
-00:04:50,537 --> 00:04:56,020
-The day it does, we will know, at last,
+67
+00:05:09,078 --> 00:05:13,883
+On that day, we will know, at last,
 what holds the galaxies together.
 
-63
-00:04:58,750 --> 00:05:00,891
+68
+00:05:17,292 --> 00:05:19,432
 No one has ever seen the wind.
 
-64
-00:05:02,534 --> 00:05:06,441
+69
+00:05:21,075 --> 00:05:24,982
 But under a mountain, in Italy,
 someone is watching the leaves.

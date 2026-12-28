@@ -61,9 +61,9 @@ Le stelle, i pianeti, il mare, tu, e io.
 Sull'altro piatto, la materia oscura.
 
 15
-00:01:05,003 --> 00:01:08,984
-Pesa più di cinque volte tanto.
-E non riusciamo a vederla.
+00:01:05,003 --> 00:01:08,565
+Pesa più di cinque volte
+tanto. Ed è invisibile.
 
 16
 00:01:11,108 --> 00:01:14,122
@@ -71,12 +71,12 @@ E non è solo lassù.
 Dovrebbe essere anche qui.
 
 17
-00:01:14,837 --> 00:01:19,351
-Se la materia oscura è fatta di
-particelle, come molti di noi sospettano,
+00:01:15,608 --> 00:01:18,468
+Se la materia oscura è
+fatta di particelle,
 
 18
-00:01:19,351 --> 00:01:23,074
+00:01:18,468 --> 00:01:22,189
 milioni potrebbero attraversare
 questa mela ogni secondo.
 
@@ -145,9 +145,9 @@ Nel cielo, quella direzione
 ha un nome. Cygnus, il Cigno.
 
 33
-00:02:22,568 --> 00:02:27,248
-E CYGNO, con la ipsilon, è il
-nome del nostro esperimento.
+00:02:22,568 --> 00:02:27,967
+Da quel nome latino viene quello del
+nostro esperimento: CYGNO, con la ipsilon.
 
 34
 00:02:28,898 --> 00:02:34,242
@@ -227,81 +227,99 @@ colpita. Ma guardate dove va,
 e capirete da dove è arrivato il colpo.
 
 50
-00:03:41,843 --> 00:03:48,084
+00:03:41,633 --> 00:03:46,693
+Da decenni, in tutto il mondo,
+cerchiamo quel colpo in modi diversi,
+
+51
+00:03:46,693 --> 00:03:48,763
+con rivelatori sempre più grandi.
+
+52
+00:03:49,693 --> 00:03:55,246
+Quasi tutti ascoltano il rumore della biglia.
+Noi vogliamo vedere da dove arriva il colpo.
+
+53
+00:03:55,793 --> 00:03:59,889
+In un liquido, o in un cristallo,
+la biglia si ferma subito.
+
+54
+00:04:00,393 --> 00:04:06,634
 Nella nostra scatola, le biglie sono atomi di
 elio. E in un gas, hanno spazio per correre.
 
-51
-00:03:48,447 --> 00:03:52,343
-Molto, molto di rado, uno di
-loro potrebbe essere colpito.
+55
+00:04:07,522 --> 00:04:10,885
+Ogni tanto, uno di loro
+potrebbe essere colpito.
 
-52
-00:03:53,193 --> 00:03:57,454
+56
+00:04:11,735 --> 00:04:15,996
 Balza in avanti, strappa elettroni
 al gas, e lascia una scia.
 
-53
-00:03:57,604 --> 00:03:59,754
+57
+00:04:16,145 --> 00:04:18,296
 Come impronte nella neve fresca.
 
-54
-00:04:01,288 --> 00:04:06,442
+58
+00:04:19,830 --> 00:04:24,984
 Un campo elettrico porta la scia,
 intatta, fino al bordo della scatola.
 
-55
-00:04:07,167 --> 00:04:12,161
+59
+00:04:25,708 --> 00:04:30,703
 Lì, in fori sottili come un capello,
 ogni elettrone scatena una valanga.
 
-56
-00:04:12,346 --> 00:04:14,297
+60
+00:04:30,887 --> 00:04:32,839
 E la valanga brilla.
 
-57
-00:04:16,642 --> 00:04:19,271
+61
+00:04:35,183 --> 00:04:37,813
 Nel buio, una fotocamera aspetta.
 
-58
-00:04:20,980 --> 00:04:24,099
+62
+00:04:39,522 --> 00:04:42,640
 Ed eccolo. Il ritratto
 di un atomo in volo.
 
-59
-00:04:24,393 --> 00:04:27,756
+63
+00:04:42,935 --> 00:04:46,298
 Tutto il viaggio, non più lungo
 di un granello di sabbia.
 
-60
-00:04:30,508 --> 00:04:35,513
-Una foto sola non prova nulla. Una
-foglia può muoversi per mille motivi.
+64
+00:04:49,050 --> 00:04:53,765
+Una foto è un inizio. Una foglia
+può muoversi per mille motivi.
 
-61
-00:04:37,466 --> 00:04:41,208
+65
+00:04:56,007 --> 00:04:59,749
 Ma quando cento foglie si piegano
 tutte dalla stessa parte,
 
-62
-00:04:41,960 --> 00:04:43,498
+66
+00:05:00,502 --> 00:05:02,039
 quello è il vento.
 
-63
-00:04:46,442 --> 00:04:50,698
-Non è ancora successo. Né
-a noi, né a nessun altro.
+67
+00:05:05,950 --> 00:05:08,215
+È il giorno per cui lavoriamo.
 
-64
-00:04:50,837 --> 00:04:55,661
+68
+00:05:09,378 --> 00:05:14,203
 Quel giorno sapremo, finalmente,
 che cosa tiene insieme le galassie.
 
-65
-00:04:58,750 --> 00:05:00,946
+69
+00:05:17,292 --> 00:05:19,487
 Nessuno ha mai visto il vento.
 
-66
-00:05:02,534 --> 00:05:07,124
+70
+00:05:21,075 --> 00:05:25,666
 Ma sotto una montagna, in Italia,
 qualcuno sta guardando le foglie.

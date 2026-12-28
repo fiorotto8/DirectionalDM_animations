@@ -279,7 +279,8 @@ def ball_texture(number, color, stripe):
 
 
 def billiards():
-    """A ball is struck by something nobody sees; its path gives the blow away."""
+    """A ball is struck by something nobody sees; its path gives the blow away. In the dark only the click is left,
+    and in a crystal the ball has nowhere to go; then the crystal opens into a gas."""
     new_scene("CYCLES", samples=40, bloom=(1.2, 0.45, 0.55))
     c = cues("billiards")
     studio((0.002, 0.002, 0.003), (0.006, 0.007, 0.010))
@@ -345,20 +346,32 @@ def billiards():
     spook_level = ghost_m.node_tree.nodes["Glow"].outputs[0]
     trail = Lines("Went", 1, 60, additive("Went", 2.6))
     came_l = Lines("Came", 1, 60, additive("Came", 3.2))
+    rings = Lines("Rings", 3, 181, additive("Rings", 1.6))
+    round_ = np.linspace(0, TAU, 181)
+    round_ = np.stack([np.cos(round_), np.sin(round_), 0 * round_], -1)
     lamps = [light("AREA", (x_, 0, 1.15), 0, (1.0, 0.82, 0.58), 0.36, target=(x_, 0, 0)) for x_ in (-0.75, 0.0, 0.75)]
     for l in lamps:
         l.data.spread = math.radians(130)
     back = light("AREA", (-1.6, 2.6, 1.0), 9, (0.35, 0.55, 1.0), 1.0, target=(0, 0, 0))
 
-    n_gas = 170
+    n_gas = 180
     gas = Points("Gas", n_gas, atom("Gas", 1.5))
+    heart = np.array([-0.02, -0.22, 0.30])                 # of the crystal, touching balls in rows
+    rows = np.stack(np.meshgrid(*(np.arange(k) - (k - 1) / 2 for k in (6, 5, 6)), indexing="ij"), -1).reshape(-1, 3) * 2 * BALL
+    turn = np.array(Matrix.Rotation(0.60, 3, "Z") @ Matrix.Rotation(0.16, 3, "X"))
+    struck = np.argmin(np.linalg.norm(rows - np.array([0.5, -2, 1.5]) * 2 * BALL, axis=1))
+    far_off = np.linalg.norm(rows - rows[struck], axis=1)
+    rows = rows @ turn.T
+    glow_ = 0.11 * np.exp(5.5 * rows @ unit(np.array([0.30, -0.93, 0.20])))      # brighter towards the lens
+    rows = rows + heart
     gp = rng.uniform((-2.6, -0.45, 0.02), (1.9, 3.2, 1.5), (n_gas, 3))
     gb = rng.uniform(0, 1, n_gas)
 
     hit = script.event("billiards", "hit")
     v0, mu = 0.98, 0.62
     stop = v0 / mu
-    rise = c[3][0] + 0.2
+    dark, click, stop_ = c[2][1] + 0.1, script.event("billiards", "click"), script.event("billiards", "stop")
+    rise = c[6][0] + 0.2
 
     def travel(t):
         s = np.clip(t - hit, 0, stop)
@@ -367,9 +380,10 @@ def billiards():
     def update(t):
         dist = float(travel(t))
         night = ease(t, rise, rise + 3.0)
+        out, deep = ease(t, dark, dark + 1.6), ease(t, c[4][1] - 0.6, c[5][0] + 0.8)     # the lamp, then the last light in the room
         for l in lamps:
-            l.data.energy = 15.5 * (1 - night)
-        back.data.energy = 9 * (1 - night)
+            l.data.energy = mix(15.5, 0.75, out) * (1 - deep)
+        back.data.energy = mix(9, 5, out) * (1 - deep)
         for i, (num, (b, r0)) in enumerate(balls.items()):
             x_, y_ = spots[num]
             p = np.array([x_, y_, BALL])
@@ -382,12 +396,25 @@ def billiards():
             up = ease(t, rise + 0.12 * i, rise + 3.4 + 0.12 * i)
             b.location = p + up * np.array([0.02 * math.sin(i), 0.03 * math.cos(2 * i), 0.10 + 0.07 * math.sin(1.7 * i) + 0.006 * math.sin(1.1 * t + i)])
             dim[num].default_value = 1.35 * float(night)
-        grown = ease(t, rise + 0.9 + 1.6 * gb, rise + 2.4 + 1.6 * gb)
-        gas.set(gp + 0.02 * np.sin(0.7 * t + gp[:, ::-1] * 5), BALL * grown + 1e-6, (1, 1, 1, 1))
+        # a liquid, then a crystal: one ball is hit and stops where it is; then all of them have room
+        loose = 0.55 * BALL * (1 - ease(t, c[5][0] + 0.8, c[5][0] + 1.6))
+        packed = rows + loose * np.sin(2.1 * t + gp * 40)
+        shock = pulse(t, stop_, 0.10) * np.exp(-far_off / 0.07)
+        packed = packed + came * (0.7 * BALL * shock)[:, None]
+        free = ease(t, rise + 0.9 * gb, rise + 3.8 + 0.9 * gb)[:, None]
+        shown = ease(t, c[5][0] - 0.9 + 0.5 * gb, c[5][0] + 0.1 + 0.5 * gb)
+        lit = mix(glow_[:, None], 1.0, free) + (3.0 * pulse(t, stop_, 0.45) * np.exp(-far_off / 0.035))[:, None]
+        gas.set(mix(packed, gp + 0.02 * np.sin(0.7 * t + gp[:, ::-1] * 5), free), BALL * shown + 1e-6, lit * np.ones((1, 4)))
+        # the click: light goes out from the ball in every direction, and says nothing about the blow
+        dim[1].default_value += 1.5 * pulse(t, click, 0.5)
+        s = np.clip(t - click - 0.28 * np.arange(3), 0, None)[:, None]
+        col = np.empty((3, 181, 4))
+        col[..., :3], col[..., 3] = GOLD, np.clip(s * 8, 0, 1) * np.exp(-s / 1.1) * np.array([[1.0], [0.6], [0.35]])
+        rings.set(np.array([*spots[1], 0.004]) + round_ * (BALL + 0.30 * s)[..., None], 0.0022, col)
         # reconstruct: first the path, then backwards to the blow
         a, b_ = c[2][0] + 1.6, c[2][0] + 3.0
         far = float(travel(hit + stop + 1))
-        fade = 1 - ease(t, rise - 0.6, rise + 0.8)
+        fade = 1 - ease(t, dark - 0.2, dark + 1.4)
         q = np.linspace(0, 1, 60)
         col = np.empty((1, 60, 4))
         col[..., :3], col[..., 3] = GOLD, np.clip((ease(t, a, b_) * 1.1 - q) * 12, 0, 1) * 0.85 * fade
@@ -399,10 +426,12 @@ def billiards():
         spook.location = ghost + np.array([0, 0, BALL])
         spook_level.default_value = 3.0 * float(ease(t, b0 - 0.4, b0 + 0.6) * fade)
         k, k2 = ease(t, -2, hit + 0.3), ease(t, hit + 0.4, c[2][1])
-        k3 = ease(t, rise - 0.5, rise + 6)
+        k3 = ease(t, dark, rise + 6)
+        near = ease(t, c[4][1] - 0.5, c[5][0] + 0.6) * (1 - ease(t, rise + 0.5, rise + 4))
         eye = mix(mix(mix((0.62, -0.98, 0.36), (0.44, -0.74, 0.25), k), (0.42, -1.06, 0.66), k2), (0.30, -1.25, 0.42), k3)
         aim = mix(mix(mix((-0.05, 0.02, 0.02), (-0.03, 0.0, 0.03), k), (-0.14, 0.12, 0.0), k2), (-0.22, 0.20, 0.30), k3)
-        look(eye, aim, lens=38, focus=mix(mix((0, 0, BALL), (-0.2, 0.1, 0.0), k2), (-0.15, 0.0, 0.14), k3), fstop=mix(mix(1.6, 4.0, k2), 3.2, k3))
+        focus = mix(mix(mix((0, 0, BALL), (-0.2, 0.1, 0.0), k2), (-0.15, 0.0, 0.14), k3), heart, near)
+        look(eye, mix(aim, heart, 0.5 * near), lens=38, focus=focus, fstop=mix(mix(1.6, 4.0, k2), 3.2, k3))
     return update
 
 

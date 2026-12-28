@@ -7,10 +7,12 @@
 - The Swan, its stars and the Milky Way are where they are in the sky. Particle sizes, speeds and numbers are not to scale.
 - The rock of the Gran Sasso (1,400 m) reduces cosmic rays by about a million.
 - The detector follows the layout of CYGNO-04: water, copper, 0.4 m³ of a helium-based gas, amplification foils and cameras on two sides. It is simplified; the water tanks are drawn transparent.
+- In a liquid or a crystal, a struck atom travels about a thousand times less than in a thin gas: too little to read its direction. CYGNO is not the only experiment that looks for it.
 - The picture of the recoil is a simulation. No dark matter particle has been observed, by CYGNO or by anyone else.
 
 Sources: [CYGNO-04 status, IDM 2026](https://indico.capa.unizar.es/event/40/contributions/862/) ·
 [the CYGNO experiment](https://arxiv.org/abs/2306.04568) ·
+[directional recoil detection, a review](https://arxiv.org/abs/2102.04596) ·
 [dark matter searches underground at LNGS](https://indico.cern.ch/event/1556684/contributions/6614350/)
 
 ## Render it

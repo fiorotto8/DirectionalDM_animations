@@ -131,7 +131,7 @@ SCORE = {
     "swan": [(43, 59, 62, 66), (42, 57, 62, 66), (40, 55, 59, 66), (45, 57, 62, 64), (43, 59, 62, 69)],
     "mountain": [(38, 57, 62, 64), (34, 58, 62), (38, 57, 62)],
     "box": [(35, 54, 59, 62), (43, 55, 59, 62), (40, 55, 59, 64)],
-    "billiards": [(40, 55, 59, 62), (45, 55, 61, 64), (38, 54, 57, 61), (35, 57, 62, 66)],
+    "billiards": [(40, 55, 59, 62), (45, 55, 61, 64), (38, 54, 57, 61), (35, 54, 59, 62), (43, 55, 59, 62), (40, 55, 59, 66), (35, 57, 62, 66)],
     "recoil": [(40, 59, 64), (43, 59, 62, 69), (45, 57, 64, 69), (47, 59, 62, 66)],
     "avalanche": [(40, 55, 59, 64), (45, 57, 61, 64, 69)],
     "photo": [(38,), (43, 59, 62, 66)],
@@ -160,6 +160,8 @@ def write_music():
             beats = np.arange(0, bar - 0.1, beat)
             if shot in ("scales", "billiards"):                 # light feet
                 for k, b in enumerate(beats):
+                    if shot == "billiards" and at(shot, line=3) - 1 < t + b < at(shot, line=6):      # none in the dark
+                        continue
                     add(music, t + b, pluck(ch[0] + 12 if k % 2 == 0 else ch[1 + k // 2 % (len(ch) - 1)], vel=0.5), 0.22, 0.25 * (-1) ** k)
                     if k % 2:
                         add(music, t + b + beat / 2, pluck(ch[-1] + 12, vel=0.35), 0.15, -0.3)
@@ -295,6 +297,11 @@ def write_effects():
     dd = secs(0.12)
     crack = (np.sin(2 * np.pi * 2350 * dd) + 0.6 * np.sin(2 * np.pi * 3900 * dd) + 0.5 * rng.normal(size=len(dd))) * np.exp(-dd * 95)
     add(effects, at("billiards", "hit"), crack, 0.40, 0.05)
+    add(effects, at("billiards", "click"), crack, 0.30, -0.25)
+    add(effects, at("billiards", "click"), bell(74, 5, 0.6), 0.05, -0.25)
+    dull = crack * np.exp(-dd * 60)                             # no room to ring
+    add(effects, at("billiards", "stop"), dull, 0.40, 0.1)
+    add(effects, at("billiards", "stop"), boom(60, 0.5), 0.35, 0.1)
     n = int(1.7 * SR)
     add(effects, at("billiards", "hit") + 0.03, band(rng.normal(size=n), 90, 420) * np.linspace(1, 0, n) ** 1.3, 0.35, -0.2)
     # recoil
