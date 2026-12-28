@@ -605,7 +605,7 @@ def encoder(path):
 
 
 # without the grain a GIF is much lighter
-GIF = ("fps=10,scale=480:-2:flags=lanczos,hqdn3d=4:3:12:12,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];"
+GIF = ("fps=10,scale=400:-2:flags=lanczos,hqdn3d=4:3:12:12,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];"
        "[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle")
 
 

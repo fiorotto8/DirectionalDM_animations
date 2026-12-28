@@ -165,17 +165,17 @@ def small():
 
 
 def preview():
-    """A silent GIF for the front page: ten moments, a second and a half each."""
+    """A silent GIF for the front page: ten moments, little more than a second each."""
     moments = {"galaxy": 10, "apple": 16, "bicycle": 14, "swan": 14.5, "mountain": 5.5, "box": 10.5,
                "billiards": script.event("billiards", "hit") - 0.4, "recoil": 9, "avalanche": 5.5, "leaves": 12}
     cmd = ["ffmpeg", "-v", "error", "-y"]
     for shot, t in moments.items():
-        cmd += ["-ss", f"{script.starts()[shot] + t:.2f}", "-t", "1.5", "-i", str(MEDIA / f"{NAME}-1080p.mp4")]
+        cmd += ["-ss", f"{script.starts()[shot] + t:.2f}", "-t", "1.2", "-i", str(MEDIA / f"{NAME}-1080p.mp4")]
     face = (FONTS / "GARA.TTF").as_posix().replace(":", r"\:")
     # without the grain a GIF is much lighter
-    subprocess.run([*cmd, "-filter_complex", f"concat=n={len(moments)},fps=10,scale=640:-2:flags=lanczos,hqdn3d=4:3:12:12,"
-                    f"drawtext=fontfile='{face}':text='The Invisible Wind · Davide Fiorina · CC BY 4.0':x=12:y=h-22:fontsize=15:fontcolor=white@0.75,"
-                    "split[a][b];[a]palettegen=stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle",
+    subprocess.run([*cmd, "-filter_complex", f"concat=n={len(moments)},fps=10,scale=560:-2:flags=lanczos,hqdn3d=4:3:12:12,"
+                    f"drawtext=fontfile='{face}':text='The Invisible Wind · Davide Fiorina · CC BY 4.0':x=10:y=h-20:fontsize=14:fontcolor=white@0.75,"
+                    "split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle",
                     str(MEDIA / f"{NAME}.gif")], check=True)
 
 
