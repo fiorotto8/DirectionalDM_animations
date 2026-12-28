@@ -16,6 +16,9 @@ know it's there. Dark matter is the same.
 | [![Download The Invisible Wind](media/the-invisible-wind.jpg)](media/the-invisible-wind-480p.mp4?raw=true) | [![Scarica Il vento invisibile](media/il-vento-invisibile.jpg)](media/il-vento-invisibile-480p.mp4?raw=true) |
 | [Download](media/the-invisible-wind-480p.mp4?raw=true) · [Subtitles](media/the-invisible-wind.srt) | [Scarica](media/il-vento-invisibile-480p.mp4?raw=true) · [Sottotitoli](media/il-vento-invisibile.srt) |
 
+The videos here, film and clips, are the small copies (480p). For 720p or 1080p, [render them yourself](#render-them-yourself)
+or [contact me](https://fiorotto8.github.io/#contact).
+
 ## Clips for talks
 
 Silent, 10 to 20 seconds each: click one to download its video. They are simulations and illustrations, not CYGNO data.
