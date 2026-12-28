@@ -26,7 +26,16 @@ Silent, 10 to 20 seconds each: click one to download its video. They are simulat
 | [![Solar neutrinos, one year](media/talks/neutrinos.gif)](media/talks/neutrinos-480p.mp4?raw=true)<br>**Solar neutrinos, one year**<br>The dark matter spot stays, the solar neutrinos follow the Sun. | [![How the detector works](media/talks/tpc.gif)](media/talks/tpc-480p.mp4?raw=true)<br>**How the detector works**<br>Recoil, drift, amplification, light, camera and PMTs. | [![One electron, three GEMs](media/talks/gem.gif)](media/talks/gem-480p.mp4?raw=true)<br>**One electron, three GEMs**<br>The avalanche that makes a single electron visible. |
 | [![The third coordinate](media/talks/depth.gif)](media/talks/depth-480p.mp4?raw=true)<br>**The third coordinate**<br>Two tracks with the same picture and different PMT signals. | [![Telling particles apart](media/talks/particles.gif)](media/talks/particles-480p.mp4?raw=true)<br>**Telling particles apart**<br>Muon, electron recoil and nuclear recoil. | [![CYGNO-04](media/talks/cygno04.gif)](media/talks/cygno04-480p.mp4?raw=true)<br>**CYGNO-04**<br>Water, copper, then the two chambers with their parts named. |
 
-The science behind the [film](film/README.md) and the [clips](talks/README.md), and how to render them.
+The science behind the [film](film/README.md) and the [clips](talks/README.md).
+
+## Render them yourself
+
+Scripts, voices and title pictures are all here. With Blender 5.3, FFmpeg and Python:
+
+| | Windows | Linux |
+|:---|:---:|:---:|
+| [The film](film/README.md#render-it) | yes | yes |
+| [The clips](talks/README.md#render-them) | with Ubuntu inside Windows (WSL) | yes |
 
 ## Use and cite
 

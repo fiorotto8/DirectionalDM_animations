@@ -10,24 +10,18 @@ import subprocess
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
-
 import script
 
 HERE = Path(__file__).parent
 BUILD = Path(os.environ.get("FILM_BUILD", HERE / "build"))
 MEDIA = HERE.parent / "media"
 BLENDER = os.environ.get("BLENDER") or shutil.which("blender") or "C:/Program Files/Blender Foundation/Blender 5.3/blender.exe"
-LOGO = Path(os.environ.get("CYGNO_LOGO", HERE.parent / "assets/logo/cygno-logo.jpg"))     # private: not in the repository
 FILES = {"nature.py": ("tree", "leaves", "dawn", "bicycle", "swan", "mountain"), "space.py": ("galaxy", "sun"),
          "props.py": ("scales", "apple", "billiards"), "detector.py": ("box", "recoil", "avalanche", "photo")}
-FONTS = Path("C:/Windows/Fonts")
 IT = script.LANGUAGE == "it"
 NAME = "il-vento-invisibile" if IT else "the-invisible-wind"
-CARDS, MIX = BUILD / ("cards-it" if IT else "cards"), BUILD / f"mix-{NAME}.wav"
-TITLE, TAGLINE, SIMULATED, CREDIT = (
-    ("Il vento invisibile", "la ricerca della materia oscura sotto il Gran Sasso", "immagine simulata", "un film di Davide Fiorina") if IT else
-    ("The Invisible Wind", "the search for dark matter under the Gran Sasso", "simulated image", "a film by Davide Fiorina"))
+CARDS, MIX = HERE / "cards" / script.LANGUAGE, BUILD / f"mix-{NAME}.wav"
+TITLE = "Il vento invisibile" if IT else "The Invisible Wind"
 TAIL = 1.0          # seconds of overlap between shots
 W, H = 1920, 1080
 
@@ -42,52 +36,8 @@ def render(args=()):
 
 
 # ---------------------------------------------------------------- words on screen
-def font(name, size):
-    return ImageFont.truetype(str(FONTS / name), size)
-
-
-def spaced(d, xy, text, f, fill, gap):
-    """Centred text with air between the letters."""
-    width = sum(d.textlength(ch, font=f) + gap for ch in text) - gap
-    x = xy[0] - width / 2
-    for ch in text:
-        d.text((x, xy[1]), ch, font=f, fill=fill, anchor="ls")
-        x += d.textlength(ch, font=f) + gap
-
-
-def draw_cards(out):
-    out.mkdir(parents=True, exist_ok=True)
-    white, soft = (255, 250, 240, 255), (255, 250, 240, 190)
-
-    im = Image.new("RGBA", (W, H))
-    d = ImageDraw.Draw(im)
-    spaced(d, (1370, 560), TITLE.upper(), font("GARA.TTF", 70), white, 11)
-    spaced(d, (1370, 620), TAGLINE, font("GARAIT.TTF", 33), soft, 2)
-    im.save(out / "title.png")
-
-    im = Image.new("RGBA", (W, H))
-    ImageDraw.Draw(im).text((W - 60, H - 48), SIMULATED, font=font("GARAIT.TTF", 30), fill=soft, anchor="rs")
-    im.save(out / "simulated.png")
-
-    im = Image.new("RGBA", (W, H))
-    d = ImageDraw.Draw(im)
-    if LOGO.exists():
-        size = 290
-        logo = Image.open(LOGO).convert("RGB").resize((size, size), Image.LANCZOS)
-        mask = Image.new("L", (size * 4, size * 4))
-        ImageDraw.Draw(mask).ellipse([6, 6, size * 4 - 6, size * 4 - 6], fill=255)
-        im.paste(logo, (1290 - size // 2, 140), mask.resize((size, size), Image.LANCZOS))
-    else:
-        spaced(d, (1290, 400), "CYGNO", font("GARA.TTF", 110), white, 24)
-    spaced(d, (1290, 505), "web.infn.it/cygnus   ·   @cygno.exp", font("GARA.TTF", 34), white, 2)
-    spaced(d, (1290, 565), CREDIT, font("GARAIT.TTF", 30), soft, 1)
-    im.save(out / "end.png")
-
-
 def cards():
     """(name, start, end, fade) of each card; the pictures are in CARDS."""
-    if FONTS.is_dir():                  # elsewhere, bring the pictures from a Windows computer
-        draw_cards(CARDS)
     start = script.starts()
     said = start["tree"] + script.clock("tree")[0][4][1]
     last = start["dawn"] + script.clock("dawn")[0][1][1]
@@ -119,7 +69,7 @@ def subtitles(path):
             times = [place[k] for k in ("start", "break", "end") if k in place]
             for k, x in enumerate(blocks):
                 entries.append((t0 + times[k], t0 + times[k + 1] + (0.25 if x is blocks[-1] else 0), "\n".join(rows(x))))
-    path.write_text("\n".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{t}\n" for i, (a, b, t) in enumerate(entries, 1)), encoding="utf-8")
+    path.write_text("\n".join(f"{i}\n{stamp(a)} --> {stamp(b)}\n{t}\n" for i, (a, b, t) in enumerate(entries, 1)), encoding="utf-8", newline="\n")
 
 
 # ---------------------------------------------------------------- assembly
@@ -171,10 +121,9 @@ def preview():
     cmd = ["ffmpeg", "-v", "error", "-y"]
     for shot, t in moments.items():
         cmd += ["-ss", f"{script.starts()[shot] + t:.2f}", "-t", "1.2", "-i", str(MEDIA / f"{NAME}-1080p.mp4")]
-    face = (FONTS / "GARA.TTF").as_posix().replace(":", r"\:")
     # without the grain a GIF is much lighter
-    subprocess.run([*cmd, "-filter_complex", f"concat=n={len(moments)},fps=10,scale=560:-2:flags=lanczos,hqdn3d=4:3:12:12,"
-                    f"drawtext=fontfile='{face}':text='The Invisible Wind · Davide Fiorina · CC BY 4.0':x=10:y=h-20:fontsize=14:fontcolor=white@0.75,"
+    subprocess.run([*cmd, "-i", str(HERE / "cards/credit.png"), "-filter_complex",
+                    f"concat=n={len(moments)},fps=10[film];[film][{len(moments)}:v]overlay,scale=560:-2:flags=lanczos,hqdn3d=4:3:12:12,"
                     "split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=5:diff_mode=rectangle",
                     str(MEDIA / f"{NAME}.gif")], check=True)
 

@@ -20,15 +20,30 @@ a complete figure; for `neutrinos`, also tick Loop until Stopped. The background
 
 ## Render them
 
-With Blender 5.3, FFmpeg, Python with NumPy, pycairo and PyGObject (Pango), and the Ubuntu Sans font:
+On Ubuntu 24.04 or later. On Windows, use Ubuntu inside Windows: `wsl --install`.
 
 ```
+sudo apt install ffmpeg fonts-ubuntu python3-numpy python3-cairo python3-gi python3-gi-cairo gir1.2-pango-1.0
 cd talks
-python3 flat.py                                       # sky, headtail, neutrinos, particles, depth
-python3 flat.py sky --at 5 11                         # two stills, in build/
-blender -b -P scenes.py -- tpc                        # frames of a 3D clip; also gem, cygno04
-blender -b -P scenes.py -- tpc --track                # where its labels go; also galaxy, sun, swan
-python3 labels.py                                     # wind, tpc, gem, cygno04; add --clean for no words
+python3 flat.py                             # sky, headtail, neutrinos, particles, depth
+python3 flat.py sky --at 5 11               # or just two stills, in build/
 ```
 
-`sim.py` holds the physics. `wind` uses the frames of the film's galaxy, sun and swan shots, in `film/build/frames`.
+The other clips also need [Blender 5.3](https://www.blender.org/download/). On Windows, run the `blender` lines in Windows
+and the `python3` ones in Ubuntu, in the same folder.
+
+```
+blender -b -P scenes.py -- tpc              # the frames; also gem, cygno04
+blender -b -P scenes.py -- tpc --track      # where the labels go
+python3 labels.py tpc                       # the clip; add --clean for no words
+```
+
+`wind` uses three shots of the film:
+
+```
+blender -b -P ../film/space.py -- galaxy    # also sun; and swan, from ../film/nature.py
+blender -b -P scenes.py -- galaxy --track   # also sun, swan
+python3 labels.py wind
+```
+
+`sim.py` holds the physics.

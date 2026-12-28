@@ -2,5 +2,6 @@
 
 *.gif binary
 *.jpg binary
+*.png binary
 *.mp4 binary
 *.flac binary

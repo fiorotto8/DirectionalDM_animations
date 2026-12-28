@@ -17,15 +17,24 @@ Sources: [CYGNO-04 status, IDM 2026](https://indico.capa.unizar.es/event/40/cont
 
 ## Render it
 
-With [Blender 5.3](https://www.blender.org/), FFmpeg, Python with NumPy and Pillow, and the Garamond font of Windows:
+On Windows or Linux, with [Blender 5.3](https://www.blender.org/download/), FFmpeg, and Python with NumPy:
+
+| Windows | Ubuntu |
+|:---|:---|
+| `winget install Gyan.FFmpeg` | `sudo apt install ffmpeg python3-numpy` |
+| `pip install numpy` | |
 
 ```
 cd film
-blender -b -P space.py -- galaxy --at 3 11 --scale 50     # two stills, half size
-python make.py                                            # the film; with FILM_LANG=it, the Italian one
+python make.py                                            # the film, in ../media (python3 on Linux)
+blender -b -P space.py -- galaxy --at 3 11 --scale 50     # or just two stills, half size, in build/stills
 ```
 
-A graphics card with 8 GB needs a few hours. Finished frames stay in `film/build`: delete a folder there to draw that shot again.
+- For the Italian film, set `FILM_LANG` to `it` first: `$env:FILM_LANG="it"` in PowerShell, `export FILM_LANG=it` on Linux.
+- On Windows, write the full path of `blender.exe` in place of `blender`. `make.py` finds it in its usual folder; if yours is
+  elsewhere, set `BLENDER` to that path in the same way.
+- A graphics card with 8 GB needs a few hours. The render can stop and resume: finished frames stay in `build`, and
+  deleting a folder there draws that shot again.
 
-The words are in `script.py`, and their recordings in `voice/`. The voices are synthetic, made with ZONOS3-Mini.
+The words are in `script.py`, their recordings in `voice/`, and the title pictures in `cards/`. The voices are synthetic, made with ZONOS3-Mini.
 To change a sentence, replace its text, its recording and its place in `places.json`: the pictures don't change.
